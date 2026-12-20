@@ -199,3 +199,23 @@ if (rm) calc(rm, ['rm_clients','rm_now','rm_target','rm_value'], v => {
     hdr.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { hdr.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }));
   }
 }
+
+/* fit the hero demo scenes to the screen on tablets and phones (scale to the stage's real width) */
+{
+  const scenes = [['.hm-stage', '.hm-inner', 820, 760], ['.bx-stage', '.bx-inner', 800, 640]];
+  function fitScenes(){
+    scenes.forEach(([st, inn, W, H]) => document.querySelectorAll(st).forEach(stage => {
+      const inner = stage.querySelector(inn); if (!inner) return;
+      if (window.innerWidth > 1099) { inner.style.cssText = ''; stage.style.height = ''; return; }
+      const s = Math.min(0.8, stage.clientWidth / W);
+      inner.style.left = Math.max(0, (stage.clientWidth - W * s) / 2) + 'px';
+      inner.style.marginLeft = '0';
+      inner.style.transformOrigin = '0 0';
+      inner.style.transform = 'scale(' + s.toFixed(4) + ')';
+      stage.style.height = Math.ceil(H * s) + 'px';
+    }));
+  }
+  fitScenes();
+  window.addEventListener('resize', fitScenes);
+  window.addEventListener('orientationchange', fitScenes);
+}
