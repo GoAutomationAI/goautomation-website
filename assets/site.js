@@ -244,3 +244,12 @@ if (rm) calc(rm, ['rm_clients','rm_now','rm_target','rm_value'], v => {
   window.addEventListener('resize', fitScenes);
   window.addEventListener('orientationchange', fitScenes);
 }
+
+/* phones: show the sticky booking button once the visitor has scrolled past the first screen */
+{
+  const bar = document.querySelector('.mcta');
+  if (bar) {
+    const upd = () => { const on = window.scrollY > window.innerHeight * 0.8; bar.classList.toggle('show', on); bar.setAttribute('aria-hidden', on ? 'false' : 'true'); const a = bar.querySelector('a'); if (a) a.tabIndex = on ? 0 : -1; };
+    window.addEventListener('scroll', upd, { passive: true }); upd();
+  }
+}

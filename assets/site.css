@@ -435,3 +435,21 @@ header.open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg
 @media(max-width:600px){header .wrap{min-height:0;padding-top:8px;padding-bottom:8px;row-gap:6px}.logo{font-size:22px}.menu-btn{width:40px;height:40px}.switch a{padding:6px 6px}}
 @media(max-width:900px){header{background:#F5F2ED;-webkit-backdrop-filter:none;backdrop-filter:none;transform:translateZ(0)}}
 .bx-stage.bx-mobile .bx-body{min-height:0}
+
+/* phones: sticky booking button and a compact Solutions list (20 Dec 2026) */
+.mcta{display:none}
+@media(max-width:600px){
+ .mcta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(245,242,237,.97);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s ease}
+ .mcta.show{transform:none}
+ .mcta .btn{display:block;width:100%;text-align:center;box-sizing:border-box}
+ body[data-page="book-a-demo"] .mcta,body[data-page="book-a-discovery-call"] .mcta,body[data-page="thankyou"] .mcta{display:none}
+ body{padding-bottom:72px}
+ #solutions .row .a{display:none}
+ #solutions .row{padding:14px 0;grid-template-columns:minmax(0,1fr) auto}
+}
+@media(max-width:600px){
+ .mcta .btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;line-height:1.2}
+ #solutions .grp{margin-top:22px}#solutions .grp:first-of-type{margin-top:8px}
+ #solutions .grp h3{margin-bottom:6px}
+ #solutions .row{padding:12px 0}
+}
