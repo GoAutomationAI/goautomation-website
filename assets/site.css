@@ -398,3 +398,15 @@ header.open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg
 @media(max-width:600px){.menu-btn{margin-left:auto}}
 @media(max-width:480px){.switch{font-size:12.5px}.switch a{padding:7px 6px;min-width:0}}
 @media(max-width:360px){.switch a{white-space:normal;line-height:1.25;display:flex;align-items:center;justify-content:center}}
+/* tighter vertical rhythm (20 Dec 2026): less empty space between sections */
+.paper,.band{padding:64px 0}
+.founder{padding:72px 0}
+@media(max-width:760px){
+ .paper,.band,.founder{padding:44px 0}
+ .lp>section{padding:36px 0}
+ .endcta{padding:44px 0}
+ .lp-hero{padding:40px 0 36px}
+}
+.founder + .paper{padding-top:0}
+.founder + .paper > .wrap{border-top:1px solid var(--line);padding-top:56px}
+@media(max-width:760px){.founder{padding-bottom:28px}.founder + .paper > .wrap{padding-top:32px}}
