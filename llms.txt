@@ -1,0 +1,31 @@
+# Go Automation
+
+> Specialist software and AI technology partner for UK mortgage, protection and financial advice firms. We help brokerages win more business, handle more cases and retain more customers without expanding their team. Founded by a mortgage broker (Annmarie Baylan); built by AI and software specialists.
+
+## Solutions
+- [Business WhatsApp](https://goautomation.ai/business-whatsapp/): Centrally managed WhatsApp for mortgage, protection and advice firms: one business number, a shared team inbox, manager visibility and records held by the firm, not on personal phones.
+- [Missed calls](https://goautomation.ai/missed-calls/): Voice AI that answers the calls your team can't, qualifies the enquiry and books it into an adviser's diary. For mortgage and protection firms.
+- [New leads out of hours](https://goautomation.ai/lead-follow-up/): Answer every new enquiry in minutes, day or night, on WhatsApp, voice and website live chat, and book it straight into an adviser's diary.
+- [Remortgage retention](https://goautomation.ai/remortgage-retention/): Contact every client before their deal ends, timed to each lender's rate-release window, and book the review with their adviser. Estimate your opportunity.
+- [Protection](https://goautomation.ai/protection/): Bring protection into the mortgage conversation earlier, follow up every 'not now' and keep clients booked in for reviews. For mortgage and protection firms.
+- [IFA client reviews](https://goautomation.ai/ifa-client-reviews/): Keep ongoing client reviews on track: clients contacted, booked into the planner's diary, reminded and chased, with pre-review information gathered.
+- [Dormant database](https://goautomation.ai/database-reactivation/): Turn past clients and old enquiries into booked appointments: mortgage, protection, second-charge, wills and general insurance opportunities.
+- [CRM & operations](https://goautomation.ai/crm-and-operations/): CRM, automated client journeys, application and completion updates, workflows and integrations that take repetitive admin off your team.
+- [Bespoke software & AI](https://goautomation.ai/bespoke-software/): Integrations, reporting, workflow and AI built around the bottleneck holding your firm back. For brokerages, networks, IFAs and software providers.
+- [Websites, SEO & GEO](https://goautomation.ai/broker-websites/): Websites built for mortgage and protection firms, optimised for Google and AI search, with enquiry handling and booking built in.
+
+## Bespoke AI & Automation
+- [Bespoke AI & Automation](https://goautomation.ai/bespoke-ai-automation/): AI agents for email, documents, calls and admin for businesses outside financial services, integrated with existing systems and managed as a service.
+- [Book a discovery call](https://goautomation.ai/bespoke-ai-automation/book-a-discovery-call/)
+
+## Company
+- [About Go Automation](https://goautomation.ai/about/): founded by a mortgage broker, built by AI and software specialists.
+- [Book a personalised demo](https://goautomation.ai/book-a-demo/): 30-minute demo for mortgage, protection and financial advice firms.
+- Go Automation AI Ltd, Company No. 14400611, registered office Hereford, England. Contact: help@goautomation.ai
+
+## Policies
+- [Privacy Policy](https://goautomation.ai/privacy-policy.html)
+- [Data Processing Agreement](https://goautomation.ai/data-processing-agreement.html)
+- [Cookie Policy](https://goautomation.ai/cookie-policy.html)
+- [Sub-processors](https://goautomation.ai/subprocessors.html)
+- [Terms](https://goautomation.ai/terms.html)

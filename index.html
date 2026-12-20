@@ -1,930 +1,114 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-<!-- Start cookieyes banner -->
-<script id="cookieyes" type="text/javascript" src="https://cdn-cookieyes.com/client_data/9969935f96178671145f4a3cc018cdf0/script.js"></script>
-<!-- End cookieyes banner -->
-<meta name="facebook-domain-verification" content="rwhntydwg1uwdulbus52qv5l1r17t2" />
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Go Automation — WhatsApp AI for Mortgage Brokers</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI for Mortgage Brokers and Protection Firms | Go Automation</title>
+<meta name="description" content="AI and software for UK mortgage, protection and advice firms: WhatsApp and voice AI, remortgage retention and CRM automation. Founded by a mortgage broker.">
+<link rel="canonical" href="https://goautomation.ai/">
 
-<!-- Meta Pixel Code - held by CookieYes until advertisement consent -->
-<script type="text/javascript" data-cookieyes="cookieyes-advertisement">
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window,document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1987469928639044');
-fbq('track', 'PageView');
-</script>
-<!-- End Meta Pixel Code -->
-<meta name="description" content="AI-powered WhatsApp journeys for mortgage brokers. Lead conversion, protection, remortgage outreach and full FCA and Consumer Duty compliant communication — all automated.">
-<link rel="icon" type="image/x-icon" href="favicon/favicon.ico">
-<link rel="icon" type="image/png" sizes="96x96" href="favicon/favicon-96x96.png">
-<link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
-<link rel="manifest" href="favicon/site.webmanifest">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --navy: #101F38; --navy-mid: #1B2D4B; --green: #59C181; --green-dark: #3FA868;
-    --green-pale: #EAF7EF; --slate: #3D4759; --slate-light: #9A9A9A;
-    --offwhite: #F7F9FB; --white: #FFFFFF; --border: rgba(16,31,56,0.10);
-    --border-mid: rgba(16,31,56,0.18); --warn: #FF6B35; --warn-pale: #FFF1EB;
-    --radius: 12px; --radius-lg: 20px; --radius-pill: 999px;
-    --font-display: 'Poppins', sans-serif; --font-body: 'Work Sans', sans-serif;
-    --shadow-hover: 0 8px 32px rgba(16,31,56,0.14);
-  }
-  html { scroll-behavior: smooth; }
-  body { font-family: var(--font-body); color: var(--navy); background: var(--white); line-height: 1.7; font-size: 16px; -webkit-font-smoothing: antialiased; }
-
-  /* NAV */
-  nav { position: fixed; top: 0; left: 0; right: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); z-index: 100; padding: 0 24px; height: 90px; display: flex; align-items: center; justify-content: space-between; }
-  .nav-logo { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--navy); text-decoration: none; display: flex; align-items: center; gap: 8px; }
-  .nav-dot { width: 10px; height: 10px; background: var(--green); border-radius: 50%; display: inline-block; }
-  .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
-  .nav-links a { text-decoration: none; color: var(--slate); font-size: 14px; font-weight: 500; transition: color 0.2s; }
-  .nav-links a:hover { color: var(--navy); }
-  .nav-cta { background: var(--green) !important; color: var(--white) !important; padding: 10px 22px !important; border-radius: var(--radius-pill) !important; font-weight: 600 !important; }
-  .nav-cta:hover { background: var(--green-dark) !important; }
-  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
-  .hamburger span { display: block; width: 24px; height: 2px; background: var(--navy); border-radius: 2px; }
-  .mobile-menu { display: none; }
-
-  /* HERO */
-  .hero { min-height: 100vh; background: var(--navy); display: flex; align-items: center; padding: 60px 24px 80px; position: relative; overflow: hidden; }
-  .hero::before { content: ''; position: absolute; top: -120px; right: -120px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(89,193,129,0.12) 0%, transparent 70%); pointer-events: none; }
-  .hero-inner { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; position: relative; z-index: 1; }
-  .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(89,193,129,0.12); border: 1px solid rgba(89,193,129,0.25); color: var(--green); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 14px; border-radius: var(--radius-pill); margin-bottom: 24px; }
-  .hero-eyebrow::before { content: ''; width: 7px; height: 7px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; }
-  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(.8);} }
-  .hero h1 { font-family: var(--font-display); font-size: clamp(32px,3.8vw,52px); font-weight: 700; line-height: 1.1; color: var(--white); margin-bottom: 24px; }
-  .hero h1 em { font-style: normal; color: var(--green); }
-  .hero-sub { font-size: 16px; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 16px; max-width: 480px; }
-  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
-  .btn-primary { background: var(--green); color: var(--white); padding: 16px 32px; border-radius: var(--radius-pill); font-weight: 600; font-size: 16px; text-decoration: none; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background 0.2s, transform 0.15s, box-shadow 0.2s; box-shadow: 0 4px 20px rgba(89,193,129,0.35); }
-  .btn-primary:hover { background: var(--green-dark); transform: translateY(-2px); }
-  .btn-secondary { background: transparent; color: rgba(255,255,255,0.85); padding: 16px 32px; border-radius: var(--radius-pill); font-weight: 500; font-size: 16px; text-decoration: none; border: 1px solid rgba(255,255,255,0.2); display: inline-flex; align-items: center; gap: 8px; transition: border-color 0.2s,color 0.2s,background 0.2s; }
-  .btn-secondary:hover { border-color: rgba(255,255,255,.5); color: var(--white); background: rgba(255,255,255,.06); }
-
-  /* WHATSAPP MOCKUP */
-  .wa-phone { background: var(--navy-mid); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; overflow: hidden; max-width: 340px; margin: 0 auto; box-shadow: 0 24px 80px rgba(0,0,0,0.4); }
-  .wa-header { background: #075E54; padding: 14px 16px; display: flex; align-items: center; gap: 12px; }
-  .wa-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--green); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: white; flex-shrink: 0; }
-  .wa-hname { font-size: 14px; font-weight: 600; color: white; }
-  .wa-status { font-size: 11px; color: rgba(255,255,255,.65); }
-  .wa-body { background: #0B2027; padding: 16px; min-height: 320px; display: flex; flex-direction: column; gap: 10px; }
-  .wa-bubble { max-width: 85%; padding: 10px 14px; border-radius: 12px; font-size: 13px; line-height: 1.5; }
-  .wa-bubble.received { background: #1F2C33; color: #E9EDF0; border-radius: 0 12px 12px 12px; align-self: flex-start; }
-  .wa-bubble.sent { background: #005C4B; color: #E9EDF0; border-radius: 12px 12px 0 12px; align-self: flex-end; }
-  .wa-time { font-size: 10px; color: rgba(255,255,255,.4); text-align: right; margin-top: 4px; }
-  .wa-tag { font-size: 10px; letter-spacing: .05em; text-transform: uppercase; color: var(--green); font-weight: 600; margin-bottom: 4px; }
-  .wa-tick { color: #53BDEB; margin-left: 4px; font-size: 11px; }
-  .badge-float { position: absolute; top: -16px; right: -16px; background: var(--warn); color: white; font-size: 12px; font-weight: 700; padding: 8px 16px; border-radius: var(--radius-pill); box-shadow: 0 4px 16px rgba(255,107,53,.4); white-space: nowrap; }
-  .customise-bubble { position: absolute; top: 18px; right: -16px; background: var(--warn); color: white; font-size: 11px; font-weight: 700; padding: 7px 14px; border-radius: var(--radius-pill); box-shadow: 0 4px 16px rgba(255,107,53,.4); white-space: nowrap; display: flex; align-items: center; gap: 6px; }
-
-  /* SECTIONS */
-  section { padding: 100px 24px; }
-  .container { max-width: 1120px; margin: 0 auto; }
-  .section-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--green); margin-bottom: 12px; }
-  .section-title { font-family: var(--font-display); font-size: clamp(28px,3vw,42px); font-weight: 700; color: var(--navy); line-height: 1.2; margin-bottom: 20px; }
-  .section-sub { font-size: 18px; color: var(--slate); max-width: 640px; line-height: 1.7; margin-bottom: 56px; }
-
-  /* PROFIT */
-  .profit { background: var(--navy); }
-  .profit-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 24px; }
-  .profit-card { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius-lg); padding: 32px; }
-  .profit-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green); margin-bottom: 8px; }
-  .profit-card h4 { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: white; margin-bottom: 12px; }
-  .profit-card p { font-size: 14px; color: rgba(255,255,255,.65); line-height: 1.7; }
-  .profit-also { background: rgba(89,193,129,.08); border: 1px solid rgba(89,193,129,.15); border-radius: var(--radius); padding: 20px 24px; margin-top: 24px; }
-  .profit-also p { font-size: 13px; color: rgba(255,255,255,.6); line-height: 1.6; }
-  .profit-also strong { color: var(--green); }
-
-  /* WHATSAPP STATS */
-  .wa-stats { background: var(--navy); }
-  .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 2px; background: rgba(255,255,255,.08); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 56px; }
-  .stat-cell { background: var(--navy); padding: 36px 20px; text-align: center; }
-  .stat-num { font-family: var(--font-display); font-size: 44px; font-weight: 700; color: var(--green); line-height: 1; }
-  .stat-sup { font-size: 22px; vertical-align: super; }
-  .stat-label { font-size: 13px; color: rgba(255,255,255,.65); margin-top: 8px; line-height: 1.4; }
-  .wa-feats { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
-  .wa-feat { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius); padding: 28px; }
-  .wa-feat-icon { font-size: 28px; margin-bottom: 14px; }
-  .wa-feat h4 { font-size: 16px; font-weight: 600; color: white; margin-bottom: 8px; }
-  .wa-feat p { font-size: 13px; color: rgba(255,255,255,.65); line-height: 1.6; }
-
-  /* JOURNEYS */
-  .journey { background: var(--offwhite); }
-  .journey-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 24px; }
-  .journey-card { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; transition: box-shadow .25s,transform .25s; position: relative; overflow: hidden; }
-  .journey-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--green); opacity: 0; transition: opacity .25s; }
-  .journey-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); }
-  .journey-card:hover::before { opacity: 1; }
-  .journey-icon { width: 52px; height: 52px; background: var(--green-pale); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 20px; }
-  .journey-card h3 { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
-  .journey-card p { font-size: 14px; color: var(--slate); line-height: 1.65; }
-  .journey-card ul { list-style: none; margin-top: 14px; }
-  .journey-card ul li { font-size: 13px; color: var(--slate); padding: 4px 0; display: flex; align-items: flex-start; gap: 8px; }
-  .journey-card ul li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
-
-  /* COMPLIANCE */
-  .compliance { background: var(--warn-pale); }
-  .compliance-inner { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
-  .alert-box { background: white; border: 1px solid rgba(255,107,53,.2); border-left: 4px solid var(--warn); border-radius: var(--radius); padding: 24px 28px; margin-bottom: 20px; }
-  .alert-box h4 { font-weight: 600; font-size: 15px; color: var(--warn); margin-bottom: 8px; }
-  .alert-box p { font-size: 14px; color: var(--slate); line-height: 1.6; }
-  .compliance-solve { background: var(--navy); border-radius: var(--radius-lg); padding: 40px; }
-  .compliance-solve h3 { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: white; margin-bottom: 24px; }
-  .solve-item { display: flex; gap: 14px; margin-bottom: 20px; align-items: flex-start; }
-  .solve-icon { width: 36px; height: 36px; flex-shrink: 0; background: rgba(89,193,129,.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
-  .solve-item p { font-size: 14px; color: rgba(255,255,255,.75); line-height: 1.6; }
-  .solve-item strong { color: white; font-weight: 600; }
-  .fca-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(89,193,129,.1); border: 1px solid rgba(89,193,129,.2); color: var(--green); font-size: 12px; font-weight: 600; padding: 8px 16px; border-radius: var(--radius-pill); margin-top: 20px; }
-
-  /* CONSUMER DUTY */
-  .consumer-duty { background: var(--offwhite); }
-  .cd-inner { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
-  .cd-badge { display: inline-flex; align-items: center; gap: 8px; background: #EEF2FF; border: 1px solid #C7D2FE; color: #4338CA; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 8px 16px; border-radius: var(--radius-pill); margin-bottom: 20px; }
-  .cd-touchpoints { display: flex; flex-direction: column; gap: 14px; }
-  .cd-touchpoint { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; display: flex; gap: 16px; align-items: flex-start; }
-  .cd-num { width: 36px; height: 36px; flex-shrink: 0; background: var(--green-pale); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: var(--green); }
-  .cd-touchpoint h5 { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
-  .cd-touchpoint p { font-size: 13px; color: var(--slate); line-height: 1.6; }
-
-  /* INTEGRATIONS */
-  .intg-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 16px; }
-  .intg-pill { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; display: flex; align-items: center; gap: 14px; font-weight: 600; font-size: 15px; color: var(--navy); transition: box-shadow .2s,transform .2s; }
-  .intg-pill:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
-  .intg-icon { font-size: 28px; flex-shrink: 0; }
-
-  /* HOW IT WORKS */
-  .hiw { background: var(--navy); }
-  .hiw-steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; position: relative; }
-  .hiw-steps::before { content: ''; position: absolute; top: 28px; left: 10%; right: 10%; height: 2px; background: rgba(89,193,129,.25); z-index: 0; }
-  .hiw-step { text-align: center; padding: 0 16px; position: relative; z-index: 1; }
-  .hiw-num { width: 56px; height: 56px; background: var(--navy-mid); border: 2px solid var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--green); margin: 0 auto 20px; }
-  .hiw-step h4 { font-size: 15px; font-weight: 600; color: white; margin-bottom: 8px; }
-  .hiw-step p { font-size: 13px; color: rgba(255,255,255,.65); line-height: 1.6; }
-
-  /* TESTIMONIALS */
-  .testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
-  .testi-card { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; transition: box-shadow .25s; }
-  .testi-card:hover { box-shadow: var(--shadow-hover); }
-  .testi-stars { color: #F59E0B; font-size: 16px; margin-bottom: 16px; }
-  .testi-text { font-size: 15px; color: var(--slate); line-height: 1.7; margin-bottom: 24px; font-style: italic; }
-  .testi-author { display: flex; align-items: center; gap: 12px; }
-  .testi-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; color: white; }
-  .testi-name { font-weight: 600; font-size: 15px; color: var(--navy); }
-  .testi-role { font-size: 12px; color: var(--slate-light); }
-
-  /* PRICING */
-  .pricing { background: var(--offwhite); }
-  .pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; max-width: 980px; margin: 0 auto; }
-  .pricing-card { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 36px 32px; position: relative; transition: box-shadow .25s; }
-  .pricing-card:hover { box-shadow: var(--shadow-hover); }
-  .pricing-card.featured { background: var(--navy); border-color: var(--navy); transform: scale(1.03); }
-  .pricing-popular { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--green); color: white; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 5px 16px; border-radius: var(--radius-pill); white-space: nowrap; }
-  .offer-badge { display: inline-flex; align-items: center; gap: 6px; background: #FEF3C7; border: 1px solid #FCD34D; color: #92400E; font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: var(--radius-pill); margin-bottom: 16px; }
-  .pricing-card.featured .offer-badge { background: rgba(252,211,77,.15); border-color: rgba(252,211,77,.3); color: #FCD34D; }
-  .pricing-tier { font-size: 13px; font-weight: 600; color: var(--slate); margin-bottom: 8px; }
-  .pricing-card.featured .pricing-tier { color: rgba(255,255,255,.65); }
-  .pricing-price { font-family: var(--font-display); font-size: 40px; font-weight: 700; color: var(--navy); line-height: 1; }
-  .pricing-card.featured .pricing-price { color: white; }
-  .pricing-price sup { font-size: 20px; vertical-align: super; }
-  .pricing-per { font-size: 13px; color: var(--slate); margin-top: 4px; margin-bottom: 6px; }
-  .pricing-card.featured .pricing-per { color: rgba(255,255,255,.6); }
-  .pricing-saving { font-size: 12px; font-weight: 600; color: var(--green); margin-bottom: 24px; }
-  .pricing-divider { border: none; border-top: 1px solid var(--border); margin-bottom: 20px; }
-  .pricing-card.featured .pricing-divider { border-color: rgba(255,255,255,.15); }
-  .journey-label { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--green); margin-bottom: 10px; }
-  .journey-tag { display: inline-block; background: var(--green-pale); color: var(--green-dark); font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: var(--radius-pill); margin: 2px 2px 2px 0; }
-  .pricing-card.featured .journey-tag { background: rgba(89,193,129,.15); color: var(--green); }
-  .pricing-feature { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--slate); margin-bottom: 10px; line-height: 1.5; }
-  .pricing-card.featured .pricing-feature { color: rgba(255,255,255,.75); }
-  .pricing-feature::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
-  .btn-light { display: block; width: 100%; text-align: center; border: 1px solid var(--border-mid); color: var(--navy); text-decoration: none; padding: 14px; border-radius: var(--radius-pill); font-weight: 600; font-size: 15px; margin-top: 24px; transition: background .2s,border-color .2s; }
-  .btn-light:hover { background: var(--offwhite); border-color: var(--navy); }
-  .btn-dark { display: block; width: 100%; text-align: center; background: var(--green); color: white; text-decoration: none; padding: 14px; border-radius: var(--radius-pill); font-weight: 600; font-size: 15px; margin-top: 24px; transition: background .2s,transform .15s; box-shadow: 0 4px 16px rgba(89,193,129,.3); }
-  .btn-dark:hover { background: var(--green-dark); transform: translateY(-1px); }
-
-  /* FAQ */
-  .faq-list { max-width: 720px; margin: 0 auto; }
-  .faq-item { border-bottom: 1px solid var(--border); }
-  .faq-q { width: 100%; background: none; border: none; cursor: pointer; text-align: left; padding: 24px 0; font-family: var(--font-body); font-size: 16px; font-weight: 600; color: var(--navy); display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-  .faq-q:hover { color: var(--green); }
-  .faq-chevron { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--offwhite); display: flex; align-items: center; justify-content: center; font-size: 16px; transition: transform .25s; }
-  .faq-a { font-size: 15px; color: var(--slate); line-height: 1.7; padding-bottom: 24px; display: none; }
-  .faq-item.open .faq-chevron { transform: rotate(180deg); }
-  .faq-item.open .faq-a { display: block; }
-
-  /* CTA */
-  .cta-section { background: var(--navy); text-align: center; padding: 100px 24px; }
-  .cta-section h2 { font-family: var(--font-display); font-size: clamp(28px,3.5vw,46px); font-weight: 700; color: white; margin-bottom: 16px; }
-  .cta-section p { font-size: 18px; color: rgba(255,255,255,.7); margin-bottom: 40px; }
-
-  /* CONTACT */
-  .contact { background: var(--offwhite); }
-  .contact-inner { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
-  .contact-form { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 48px; }
-  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .form-group { margin-bottom: 20px; }
-  .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
-  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 16px; border: 1px solid var(--border-mid); border-radius: var(--radius); font-family: var(--font-body); font-size: 15px; color: var(--navy); background: var(--offwhite); transition: border-color .2s,box-shadow .2s; outline: none; }
-  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(89,193,129,.12); background: white; }
-  .form-group textarea { resize: vertical; min-height: 120px; }
-  .form-consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--slate); margin-bottom: 24px; }
-  .form-consent input { width: auto; margin-top: 2px; flex-shrink: 0; }
-  .btn-submit { width: 100%; background: var(--green); color: white; padding: 16px; border-radius: var(--radius-pill); font-family: var(--font-body); font-size: 16px; font-weight: 600; border: none; cursor: pointer; transition: background .2s,transform .15s; box-shadow: 0 4px 20px rgba(89,193,129,.3); }
-  .btn-submit:hover { background: var(--green-dark); transform: translateY(-1px); }
-  .contact-detail { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 20px; }
-  .contact-detail-icon { width: 44px; height: 44px; flex-shrink: 0; background: var(--green-pale); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; font-size: 20px; }
-  .contact-detail-text { font-size: 14px; color: var(--slate); line-height: 1.6; }
-  .contact-detail-text strong { display: block; color: var(--navy); font-weight: 600; margin-bottom: 2px; }
-
-  /* FOOTER */
-  footer { background: #06131F; padding: 60px 24px 40px; border-top: 1px solid rgba(255,255,255,.1); }
-  .footer-inner { max-width: 1120px; margin: 0 auto; }
-  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
-  .footer-brand p { font-size: 14px; color: rgba(255,255,255,.85); margin-top: 14px; line-height: 1.7; max-width: 280px; }
-  .footer-contact { font-size: 13px; color: rgba(255,255,255,.75); margin-top: 16px; line-height: 1.8; }
-  .footer-col h5 { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.7); margin-bottom: 16px; }
-  .footer-col a { display: block; font-size: 14px; color: rgba(255,255,255,.85); text-decoration: none; margin-bottom: 10px; transition: color .2s; }
-  .footer-col a:hover { color: white; }
-  .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-  .footer-bottom p { font-size: 13px; color: rgba(255,255,255,.7); }
-  .footer-legal { display: flex; gap: 24px; flex-wrap: wrap; }
-  .footer-legal a { font-size: 13px; color: rgba(255,255,255,.7); text-decoration: none; transition: color .2s; }
-  .footer-legal a:hover { color: white; }
-  .footer-reg { font-size: 12px; color: rgba(255,255,255,.6); margin-top: 12px; line-height: 1.7; border-top: 1px solid rgba(255,255,255,.08); padding-top: 16px; }
-
-  /* RESPONSIVE */
-  @media(max-width:960px){
-    .hero-inner,.compliance-inner,.cd-inner,.contact-inner{grid-template-columns:1fr;gap:48px;}
-    .hero-visual{max-width:380px;margin:0 auto;}
-    .stats-grid{grid-template-columns:repeat(2,1fr);}
-    .profit-grid{grid-template-columns:1fr 1fr;}
-    .wa-feats,.hiw-steps{grid-template-columns:repeat(2,1fr);}
-    .hiw-steps::before{display:none;}
-    .testi-grid{grid-template-columns:1fr 1fr;}
-    .pricing-grid{grid-template-columns:1fr;max-width:420px;}
-    .pricing-card.featured{transform:none;}
-    .footer-top{grid-template-columns:1fr 1fr;}
-  }
-  @media(min-width:641px){.stat-divider{display:block!important;}}
-  @media(max-width:640px){
-    nav{padding:0 16px;}
-    .nav-links{display:none;}
-    .hamburger{display:flex;}
-    .mobile-menu.open{display:block;position:fixed;top:90px;left:0;right:0;bottom:0;background:white;padding:24px;z-index:99;overflow-y:auto;}
-    .mobile-menu a{display:block;padding:14px 0;border-bottom:1px solid var(--border);font-size:16px;font-weight:500;color:var(--navy);text-decoration:none;}
-    .mobile-menu .nav-cta{border-radius:var(--radius-pill);background:var(--green);color:white!important;padding:14px 0;text-align:center;margin-top:16px;}
-    section{padding:64px 16px;}
-    .hero{padding:100px 16px 64px;}
-    .profit-grid{grid-template-columns:1fr;}
-    .wa-feats,.hiw-steps,.testi-grid{grid-template-columns:1fr;}
-    .form-row{grid-template-columns:1fr;}
-    .footer-top{grid-template-columns:1fr;}
-    .footer-bottom{flex-direction:column;align-items:flex-start;}
-  }
-</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Go Automation">
+<meta property="og:title" content="AI for Mortgage Brokers and Protection Firms | Go Automation">
+<meta property="og:description" content="AI and software for UK mortgage, protection and advice firms: WhatsApp and voice AI, remortgage retention and CRM automation. Founded by a mortgage broker.">
+<meta property="og:url" content="https://goautomation.ai/">
+<meta name="twitter:card" content="summary">
+<meta name="facebook-domain-verification" content="rwhntydwg1uwdulbus52qv5l1r17t2"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Go Automation AI Ltd", "url": "https://goautomation.ai/", "email": "help@goautomation.ai", "description": "Specialist software and AI technology partner for UK mortgage, protection and financial advice firms. Founded by a mortgage broker. Built by AI and software specialists.", "founder": {"@type": "Person", "name": "Annmarie Baylan", "jobTitle": "Founder and CEO", "description": "Former mortgage broker"}, "areaServed": "GB", "address": {"@type": "PostalAddress", "streetAddress": "Suite A4, Skylon Court, Coldnose Road, Rotherwas", "addressLocality": "Hereford", "postalCode": "HR2 6JS", "addressCountry": "GB"}, "subjectOf": [{"@type": "NewsArticle", "url": "https://www.financialreporter.co.uk/former-broker-builds-platform-to-fight-back-against-lender-control-of-the-remortgage-market.html", "publisher": "Financial Reporter"}, {"@type": "NewsArticle", "url": "https://www.mpamag.com/uk/mortgage-industry/technology/how-ai-can-close-the-remortgage-gap-for-brokers/582961", "publisher": "Mortgage Introducer"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Go Automation", "url": "https://goautomation.ai/", "inLanguage": "en-GB"}</script>
+<link rel="icon" type="image/x-icon" href="/favicon/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg">
+<link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/favicon/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Poppins:wght@300;400;500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
-<body>
-
-<!-- NAV -->
-<nav>
-  <a href="#" class="nav-logo">
-    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+PHBhdGggZD0iTTAgMjU2QTI1NiAyNTYgMCAwIDEgMjU2IDBBMjU2IDI1NiAwIDAgMSA1MTIgMjU2QTI1NiAyNTYgMCAwIDEgMjU2IDUxMkgyMlEwIDUxMiAwIDQ5MFoiIGZpbGw9IiM1OUMxODEiLz48cGF0aCBkPSJNMjA2LjYgMjI5LjlRMjAyLjcgMjIyLjcgMTk1LjQgMjE4LjlRMTg4LjEgMjE1LjEgMTc4LjMgMjE1LjFRMTYxLjMgMjE1LjEgMTUxIDIyNi4zUTE0MC44IDIzNy40IDE0MC44IDI1Ni4xUTE0MC44IDI3NiAxNTEuNiAyODcuMlExNjIuMyAyOTguMyAxODEuMiAyOTguM1ExOTQuMSAyOTguMyAyMDMgMjkxLjhRMjExLjkgMjg1LjIgMjE2IDI3Mi45SDE3MS41VjI0Ny4xSDI0Ny44VjI3OS43UTI0My45IDI5Mi44IDIzNC42IDMwNC4xUTIyNS4yIDMxNS4zIDIxMC45IDMyMi4zUTE5Ni42IDMyOS4zIDE3OC41IDMyOS4zUTE1Ny4yIDMyOS4zIDE0MC41IDMyMFExMjMuOCAzMTAuNiAxMTQuNCAyOTRRMTA1LjEgMjc3LjQgMTA1LjEgMjU2LjFRMTA1LjEgMjM0LjggMTE0LjQgMjE4LjFRMTIzLjggMjAxLjQgMTQwLjQgMTkyUTE1NyAxODIuNyAxNzguMyAxODIuN1EyMDQuMSAxODIuNyAyMjEuOSAxOTUuMlEyMzkuNiAyMDcuNyAyNDUuMyAyMjkuOVpNMjU5LjMgMjU1LjlRMjU5LjMgMjM0LjggMjY5LjIgMjE4UTI3OS4yIDIwMS4yIDI5Ni4xIDE5MS43UTMxMyAxODIuMyAzMzMuMyAxODIuM1EzNTMuNiAxODIuMyAzNzAuNSAxOTEuN1EzODcuNCAyMDEuMiAzOTcuMSAyMThRNDA2LjkgMjM0LjggNDA2LjkgMjU1LjlRNDA2LjkgMjc3IDM5NyAyOTMuOVEzODcuMiAzMTAuOCAzNzAuNCAzMjAuM1EzNTMuNiAzMjkuNyAzMzMuMyAzMjkuN1EzMTMgMzI5LjcgMjk2LjEgMzIwLjNRMjc5LjIgMzEwLjggMjY5LjIgMjkzLjlRMjU5LjMgMjc3IDI1OS4zIDI1NS45Wk0zNzEuMiAyNTUuOVEzNzEuMiAyMzYuOCAzNjAuOSAyMjUuNVEzNTAuNSAyMTQuMSAzMzMuMyAyMTQuMVEzMTUuOSAyMTQuMSAzMDUuNSAyMjUuNFEyOTUuMiAyMzYuNiAyOTUuMiAyNTUuOVEyOTUuMiAyNzUgMzA1LjUgMjg2LjNRMzE1LjkgMjk3LjcgMzMzLjMgMjk3LjdRMzUwLjUgMjk3LjcgMzYwLjkgMjg2LjJRMzcxLjIgMjc0LjggMzcxLjIgMjU1LjlaIiBmaWxsPSIjRkZGRkZGIi8+PC9zdmc+" alt="Go" style="height:72px;width:72px;border-radius:0;object-fit:contain;">
-    <div>
-      <div style="font-family:var(--font-display);font-weight:700;font-size:22px;color:var(--navy);line-height:1.1;">Automation</div>
-      <div style="font-size:13px;font-weight:600;color:var(--green);letter-spacing:0.04em;">WhatsApp AI &amp; Human Messaging</div>
-    </div>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#journeys">AI Journeys</a></li>
-    <li><a href="#compliance">Compliance</a></li>
-    <li><a href="#security">Security</a></li>
-    <li><a href="#consumer-duty">Consumer Duty</a></li>
-    <li><a href="#pricing">Pricing</a></li>
-    <li><a href="#contact" class="nav-cta">Book a Demo</a></li>
-  </ul>
-  <button class="hamburger" onclick="toggleMenu()" aria-label="Open menu"><span></span><span></span><span></span></button>
-</nav>
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#journeys" onclick="closeMenu()">AI Journeys</a>
-  <a href="#compliance" onclick="closeMenu()">Compliance</a>
-  <a href="#security" onclick="closeMenu()">Security</a>
-  <a href="#consumer-duty" onclick="closeMenu()">Consumer Duty</a>
-  <a href="#pricing" onclick="closeMenu()">Pricing</a>
-  <a href="#contact" class="nav-cta" onclick="closeMenu()">Book a Demo</a>
+<body data-page="home">
+<header><div class="wrap">
+<a class="logo" href="/" aria-label="Go Automation home"><span class="bubble">GO</span>Automation</a>
+<div class="switch" role="navigation" aria-label="Choose an offering"><a href="/" aria-current="page">Financial Services</a><a href="/bespoke-ai-automation/">Bespoke AI &amp; Automation</a></div>
+<nav aria-label="Main"><a href="/about/#technology">Our Technology</a><a href="/about/">About Us</a><a class="btn" href="/book-a-demo/" data-track="nav">Book a Demo</a></nav>
+</div></header>
+<main>
+<section class="hm" aria-label="Introduction">
+<div class="hm-wrap">
+<div class="hm-copy">
+<p class="hm-eyebrow"><span class="hm-dot"></span>Specialist AI and software for mortgage, protection and financial advice firms.</p>
+<h1><span>Win more business.</span><span>Handle more cases.</span><span>Retain more customers.</span></h1>
+<p class="hm-sub">Without expanding your team.</p>
+<p class="hm-support">Helping financial services firms integrate AI into their everyday operations.</p>
+<div class="hm-ctas"><a class="btn" href="/book-a-demo/?from=home-hero" data-track="home-hero">Book a personalised demo</a>
+<button type="button" class="hm-play" data-hm-play><i aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z" fill="#101F38"/></svg></i><span data-hm-label>See our AI in action</span></button></div>
 </div>
-
-<!-- WHATSAPP STAT STRIP -->
-<div style="background:var(--green);padding:7px 24px;margin-top:90px;" id="stat-strip">
-  <div style="max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;">
-    <div style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--navy);white-space:nowrap;"><span>📬</span> 98% open rate vs 20% for email</div>
-    <div style="width:1px;height:14px;background:rgba(16,31,56,0.25);flex-shrink:0;display:none;" class="stat-divider"></div>
-    <div style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--navy);white-space:nowrap;"><span>💬</span> 45% response rate vs 6% for email</div>
-    <div style="width:1px;height:14px;background:rgba(16,31,56,0.25);flex-shrink:0;display:none;" class="stat-divider"></div>
-    <div style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--navy);white-space:nowrap;"><span>⚡</span> 5× more likely to be read than email</div>
-  </div>
+<div class="hm-stage" role="img" aria-label="Illustrative product scene: a remortgage client is messaged on WhatsApp at 09:02 when her lender's rate-release window opens, replies at 21:42 outside office hours, and is booked into her adviser's Saturday diary, with a booking confirmation and a missed call answered by Voice AI along the way. Names are made up.">
+<div class="hm-inner" aria-hidden="true">
+<div class="hm-glow"></div>
+<div class="hm-dial"><div class="hm-ticks"></div><div class="hm-ticks hr"></div>
+<svg width="700" height="700" viewBox="0 0 700 700"><circle cx="350" cy="350" r="318" fill="none" stroke="rgba(111,102,91,.18)" stroke-width="1"/><circle class="hm-arc" cx="350" cy="350" r="318" fill="none" stroke="#2E9B5F" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1998" stroke-dashoffset="190.1"/></svg>
+<div class="hm-hand" style="transform:rotate(325.75deg)"><b></b><i></i></div>
+<span class="hm-hour" style="left:350.0px;top:50.0px">00</span><span class="hm-hour" style="left:650.0px;top:350.0px">06</span><span class="hm-hour" style="left:50.0px;top:350.0px">18</span><div class="hm-mark" data-at="0" style="left:572.9px;top:576.8px"><i></i><span style="left:16px;top:6px">09:02 SENT</span></div><div class="hm-mark" data-at="1" style="left:294.8px;top:663.2px"><i></i><span style="left:-80px;top:4px">12:40 CALL</span></div><div class="hm-mark" data-at="3" style="left:169.9px;top:87.9px"><i></i><span style="left:-96px;top:-20px">21:42 REPLY</span></div></div>
+<div class="hm-shadow"></div>
+<div class="hm-phone">
+<div class="hm-btn" style="left:-3px;top:130px;height:30px"></div><div class="hm-btn" style="left:-3px;top:178px;height:52px"></div><div class="hm-btn" style="right:-3px;top:190px;height:76px"></div>
+<div class="hm-frame"><div class="hm-bezel"><div class="hm-screen"><div class="hm-island"></div><div class="hm-glare"></div>
+<div class="hm-top"><svg width="10" height="16" viewBox="0 0 10 16"><path d="M8 2 2 8l6 6" fill="none" stroke="#217A4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="hm-av">HM</div><div style="flex:1;min-width:0"><p>Harbour Mortgages</p><small data-hm-sub>Business account</small></div><svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="#217A4B" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+<div class="hm-chat"><p class="hm-day">Today</p><div class="hm-m" data-at="0"><div>Hi Sarah, it’s Harbour Mortgages. Your fixed rate ends on 31 March. Would you like a quick review with James?<time>09:02</time></div></div><div class="hm-m me" data-at="3"><div>Yes please! Evenings or Saturday are best for me<time>21:42<svg width="15" height="9" viewBox="0 0 15 9" aria-hidden="true"><path d="M1 5l3 3 6-7M6 7l1 1 6-7" fill="none" stroke="#2E8AD8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></time></div></div><div class="hm-m" data-at="5"><div>James has Thursday 18:30 or Saturday 10:00. Which suits?<time>21:42</time></div></div><div class="hm-m me" data-at="6"><div>Saturday 10am please<time>21:43<svg width="15" height="9" viewBox="0 0 15 9" aria-hidden="true"><path d="M1 5l3 3 6-7M6 7l1 1 6-7" fill="none" stroke="#2E8AD8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></time></div></div><div class="hm-m" data-at="7"><div>You’re booked in with James for Saturday at 10:00. We’ll send a reminder on Friday.<time>21:43</time></div></div><div class="hm-typing off" data-hm-typing><span><i></i><i></i><i></i></span></div></div>
+<div class="hm-input"><span>Message</span><b><svg width="14" height="16" viewBox="0 0 14 16"><rect x="4" y="1" width="6" height="9" rx="3" fill="#fff"/><path d="M2 8a5 5 0 0 0 10 0M7 13v2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></b></div>
+</div></div></div></div>
+<div class="hm-card off" data-show="0" style="left:-16px;top:190px"><div class="hm-chip"><div class="ic"><svg width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#217A4B" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="#217A4B" stroke-width="2" stroke-linecap="round"/></svg></div><div><p class="hm-t1">Rate-release window open</p><p class="hm-t2">Sarah C. · fixed rate ends 31 Mar</p></div></div></div>
+<div class="hm-card off" data-show="1,2" style="left:-16px;top:190px"><div class="hm-voice"><div class="hd"><span>12:40 · VOICE AI</span><span class="hm-wv"><b style="animation-delay:-.2s"></b><b style="animation-delay:-.6s"></b><b style="animation-delay:-.4s"></b><b style="animation-delay:-.8s"></b><b style="animation-delay:-.1s"></b></span></div><p>Missed call answered and booked.</p></div></div>
+<div class="hm-card" style="left:540px;top:476px"><div class="hm-cal"><div class="hm-calh"><i>JP</i><div><p class="hm-t1">James · Saturday</p><p class="hm-t2">Adviser diary</p></div></div>
+<div class="hm-slots"><span>09:00</span><div class="hm-slot">Dan E. · Purchase</div><span>10:00</span><div class="hm-slot bk" data-hm-slot><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6l3 3 5-6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>Sarah C. · Remortgage review</div><span>11:00</span><div class="hm-slot empty"></div></div></div></div>
+<div class="hm-card" data-show="7+" style="left:528px;top:170px"><div class="hm-toast"><div class="ok"><svg width="14" height="14" viewBox="0 0 12 12"><path d="M2 6l3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div><div><p class="hm-t1" style="font-size:14px">Review booked</p><p class="hm-t2" style="font-size:12.5px">Sarah C. with James, Sat 10:00</p><p class="t3">21:43 · OUTSIDE OFFICE HOURS</p></div></div></div>
+</div></div>
+<div class="hm-cred"><ul>
+<li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#217A4B" stroke-width="1.8" stroke-linejoin="round"/></svg>Founded by a mortgage broker.</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6" fill="none" stroke="#217A4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Built by AI and software specialists.</li>
+</ul></div>
 </div>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-inner">
-    <div>
-      <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(89,193,129,0.12);border:1px solid rgba(89,193,129,0.25);color:var(--green);font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:6px 14px;border-radius:var(--radius-pill);margin-bottom:24px;">
-        <span style="width:7px;height:7px;background:var(--green);border-radius:50%;display:inline-block;animation:pulse 2s infinite;"></span>
-        AI-Powered WhatsApp Journeys for Mortgage Brokers
-      </div>
-      <h1>Your business is full of<br>money you haven't<br>collected yet.<br><em>We help you collect it.</em></h1>
-      <p class="hero-sub">Winning the mortgage is just the beginning. The protection opportunity, the remortgage, the referral, the estate planning and the general insurance — the lifetime value of each client is far greater than the initial case.</p>
-      <p class="hero-sub">Go Automation is a complete WhatsApp communication platform for mortgage brokers — AI-automated journeys and human adviser messaging, all in one place, all fully compliant. Every conversation logged, timestamped, and searchable. Your advisers work from an app, not their personal phones. Nothing falls through the cracks.</p>
-      <p class="hero-sub">From lead follow-up to booking remortgage appointments and protection follow-up, to post-completion Consumer Duty touchpoints — every journey handled automatically through WhatsApp, creating consistency, increased conversions and an improved customer journey. All while creating more time for your team to work on creating more business.</p>
-      <div class="hero-actions">
-        <a href="#contact" class="btn-primary">Book a Free Demo →</a>
-        <a href="#journeys" class="btn-secondary">See what's included</a>
-      </div>
-    </div>
-    <div class="hero-visual" style="position:relative;">
-      <div style="position:relative;padding-top:32px;padding-right:16px;">
-        <div class="badge-float">98% open rate ✓</div>
-        <div class="customise-bubble">✏️ Customised for your firm</div>
-        <div class="wa-phone">
-          <div class="wa-header">
-            <div class="wa-avatar" style="border-radius:50%;background:#59C181;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:white;flex-shrink:0;">GO</div>
-            <div><div class="wa-hname">Your Mortgage Broker</div><div class="wa-status">AI Assistant · Online</div></div>
-          </div>
-          <div class="wa-body">
-            <div class="wa-bubble received">
-              <div class="wa-tag">Protection Review</div>
-              Hi James 👋 Following up on your recent mortgage — we'd love to make sure your family is properly protected too. Do you have life cover or income protection in place?
-              <div class="wa-time">10:14</div>
-            </div>
-            <div class="wa-bubble sent">We have some old life insurance but not sure if it's enough<div class="wa-time">10:16 <span class="wa-tick">✓✓</span></div></div>
-            <div class="wa-bubble received">
-              <div class="wa-tag">Fact Find</div>
-              That's really common after a new mortgage. A quick review could save you money or give you better cover. Can I ask a few questions to help your adviser prepare?
-              <div class="wa-time">10:16</div>
-            </div>
-            <div class="wa-bubble sent">Yes go ahead<div class="wa-time">10:17 <span class="wa-tick">✓✓</span></div></div>
-            <div class="wa-bubble received">
-              <div class="wa-tag">Appointment Booking</div>
-              Your adviser has time Thursday at 11am or Friday at 2pm — which suits you best?
-              <div class="wa-time">10:18</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+<p class="hm-label">ILLUSTRATIVE · MADE-UP NAMES</p>
 </section>
 
-<!-- WHATSAPP STATS -->
-<section class="wa-stats">
-  <div class="container">
-    <div class="section-eyebrow" style="color:var(--green);">Why WhatsApp beats email and text</div>
-    <h2 class="section-title" style="color:white;">While many channels go unread, WhatsApp gets opened.</h2>
-    <p class="section-sub" style="color:rgba(255,255,255,.85);margin-bottom:48px;">The reason Go Automation uses WhatsApp isn't just because clients are on it — it's because consistent WhatsApp communication is what actually converts more leads, recovers remortgages, gets protection conversations started, and generates referrals. Email and text simply don't come close.</p>
-    <div class="stats-grid">
-      <div class="stat-cell"><div class="stat-num">98<span class="stat-sup">%</span></div><div class="stat-label">WhatsApp open rate vs 20% for email and 30% for text</div></div>
-      <div class="stat-cell"><div class="stat-num">5<span class="stat-sup">×</span></div><div class="stat-label">More likely to be read than email within the first two hours</div></div>
-      <div class="stat-cell"><div class="stat-num">45<span class="stat-sup">%</span></div><div class="stat-label">Average WhatsApp response rate vs just 6% for email</div></div>
-      <div class="stat-cell"><div class="stat-num">40M<span class="stat-sup">+</span></div><div class="stat-label">UK WhatsApp users — your clients are already there</div></div>
-    </div>
-    <div class="wa-feats">
-      <div class="wa-feat"><div class="wa-feat-icon" style="font-size:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" width="52" height="52" style="display:block;"><rect width="52" height="52" rx="10" fill="#101F38"/><path d="M 10 10 L 42 10 L 42 36 L 10 36 Z" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 18 22 L 24 28 L 34 18" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h4>Clients Respond on WhatsApp</h4><p>A remortgage reminder sent by email gets ignored. The same message on WhatsApp gets read and replied to. That's the difference between retaining a client and losing them to their current lender.</p></div>
-      <div class="wa-feat"><div class="wa-feat-icon" style="font-size:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" style="display:block;"><rect width="36" height="36" rx="8" fill="#EAF7EF"/><path d="M 18 5 L 18 5" fill="none" stroke="#59C181" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="18" r="12" fill="none" stroke="#59C181" stroke-width="2"/><path d="M 18 12 L 18 18 L 23 21" fill="none" stroke="#59C181" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h4>Instant, 24/7 Engagement</h4><p>Let customers respond at a time that suits them on the communication app they use the most — and when they do, your AI is ready to respond immediately, day or night.</p></div>
-      <div class="wa-feat"><div class="wa-feat-icon" style="font-size:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" style="display:block;"><rect width="36" height="36" rx="8" fill="#EAF7EF"/><path d="M 8 8 L 28 8 L 28 22 L 8 22 Z" fill="none" stroke="#59C181" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 12 15 L 16 19 L 24 11" fill="none" stroke="#59C181" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h4>On-Brand, On-Script, Always</h4><p>Every message reflects your firm's tone and compliance requirements — consistently, with no drift, no bad days, and no improvisation. It sounds like your firm, not a chatbot.</p></div>
-    </div>
-  </div>
-</section>
 
-<!-- PROFIT CENTRE -->
-<section class="profit">
-  <div class="container">
-    <div class="section-eyebrow" style="color:var(--green);">Where the money is</div>
-    <h2 class="section-title" style="color:white;">Four places your business is leaking income right now.</h2>
-    <p class="section-sub" style="color:rgba(255,255,255,.85);margin-bottom:48px;">It's not about working harder. It's about having an intelligent system that consistently captures every opportunity — so nothing slips through the cracks when new business is coming in and there are only so many hours in the day.</p>
-    <div class="profit-grid">
-      <div class="profit-card">
-        <div class="profit-label">Leak 1</div>
-        <h4>Leads Going Cold Before You Call Back</h4>
-        <p>Very few businesses get maximum conversion from their leads — there is a lot of waste and missed opportunity. Our AI works 24/7 following up leads your team haven't managed to contact, qualifying them, gathering initial information, and booking the appointment directly into your adviser's calendar. And when your team is available, the AI hands over seamlessly so nothing slips through.</p>
-      </div>
-      <div class="profit-card">
-        <div class="profit-label">Leak 2</div>
-        <h4>Protection Cases Going Unwritten</h4>
-        <p>With new mortgage business coming in, protection follow-up gets deprioritised. AI books the appointment and gathers medical information beforehand so advisers walk into every protection meeting prepared to close. Every missed protection case is also a Consumer Duty risk — a consistent AI process ensures no client is ever left without the conversation.</p>
-      </div>
-      <div class="profit-card">
-        <div class="profit-label">Leak 3</div>
-        <h4>Remortgages Going to the Current Lender</h4>
-        <p>84% of clients whose deal ends stay with their current lender — often without calling their broker. Our AI contacts clients 6 months out, educates them on why a full market review matters, and books the appointment timed to the lender's rate release date — so your adviser has something concrete to discuss.</p>
-      </div>
-      <div class="profit-card">
-        <div class="profit-label">Leak 4</div>
-        <h4>References and Referrals Never Being Asked For</h4>
-        <p>Most advisers mean to ask for references and referrals but the moment passes. AI requests them automatically at the right emotional point in every client journey — consistently, every time, without the adviser having to remember or feel uncomfortable asking.</p>
-      </div>
-    </div>
-    <div class="profit-also">
-      <p><strong>And there's more.</strong> We also build journeys for general insurance reviews, estate planning conversations, and database reactivation campaigns — turning your back book into an engine for additional revenue streams your advisers don't have time to chase manually.</p>
-    </div>
-  </div>
-</section>
+<section class="band" id="solutions"><div class="wrap">
+<h2>Solutions</h2>
+<div class="grp"><h3>Win more business</h3><a class="row" href="/missed-calls/"><span class="q">Missed calls</span><span class="a">Voice AI answers the calls your team can&#x27;t, qualifies the caller and books the adviser appointment.</span><span class="go">→</span></a><a class="row" href="/lead-follow-up/"><span class="q">New leads out of hours</span><span class="a">Replies to new enquiries in minutes on WhatsApp, voice and live chat, day or night, and books them in.</span><span class="go">→</span></a></div><div class="grp"><h3>Keep the clients you&#x27;ve earned</h3><a class="row" href="/remortgage-retention/"><span class="q">Remortgage retention</span><span class="a">Contacts clients at each lender&#x27;s rate-release window and books the review with their adviser.</span><span class="go">→</span></a><a class="row" href="/protection/"><span class="q">Protection</span><span class="a">Brings protection in earlier, follows up every &#x27;not now&#x27; and books clients in for reviews.</span><span class="go">→</span></a><a class="row" href="/database-reactivation/"><span class="q">Dormant database</span><span class="a">Turns past clients and old enquiries into booked appointments.</span><span class="go">→</span></a><a class="row" href="/ifa-client-reviews/"><span class="q">IFA client reviews</span><span class="a">Contacts clients, books ongoing reviews into the planner&#x27;s diary, reminds and chases.</span><span class="go">→</span></a></div><div class="grp"><h3>Run your firm with confidence</h3><a class="row" href="/business-whatsapp/"><span class="q">Business WhatsApp</span><span class="a">One business WhatsApp number, a shared team inbox and records held by the firm. No AI required.</span><span class="go">→</span></a><a class="row" href="/crm-and-operations/"><span class="q">CRM &amp; operations</span><span class="a">CRM, client journeys, application and completion updates, workflows and integrations.</span><span class="go">→</span></a></div><div class="grp"><h3>Build what&#x27;s missing</h3><a class="row" href="/bespoke-software/"><span class="q">Bespoke software &amp; AI</span><span class="a">Integrations, reporting, workflow and AI built around a specific bottleneck.</span><span class="go">→</span></a><a class="row" href="/broker-websites/"><span class="q">Websites, SEO &amp; GEO</span><span class="a">Websites optimised for Google and AI search, with enquiry handling and booking built in.</span><span class="go">→</span></a></div>
+</div></section>
 
-<!-- JOURNEYS -->
-<section class="journey" id="journeys">
-  <div class="container">
-    <div class="section-eyebrow">AI Journeys</div>
-    <h2 class="section-title">The complete mortgage client journey — automated and completely customised for your process.</h2>
-    <p class="section-sub">From signed IDD and first enquiry through to completion, post-sale care, and remortgage — every touchpoint handled by AI through WhatsApp. Choose one journey or all of them — the platform works around your priorities.</p>
-    <div class="journey-grid">
-      <div class="journey-card">
-        <div class="journey-icon" style="background:transparent;padding:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" width="52" height="52" style="display:block;"><rect width="52" height="52" rx="10" fill="#101F38"/><path d="M 26 8 L 30 20 L 44 20 L 33 28 L 37 42 L 26 34 L 15 42 L 19 28 L 8 20 L 22 20 Z" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <h3>Lead Follow-Up</h3>
-        <p>AI responds to new leads within seconds — 24/7 — qualifying them and keeping interest alive before your competitors can even pick up the phone.</p>
-        <ul><li>Immediate response to every enquiry</li><li>Consistent follow-up for non-contacted leads</li><li>AI qualification against your criteria</li><li>Triage to specific teams</li><li>Booking direct into your calendars</li><li>Smooth handoff to adviser when ready</li><li>Database reactivation for dormant leads</li></ul>
-      </div>
-      <div class="journey-card">
-        <div class="journey-icon" style="background:transparent;padding:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" width="52" height="52" style="display:block;"><rect width="52" height="52" rx="10" fill="#101F38"/><path d="M 8 26 L 26 10 L 44 26" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 14 22 L 14 44 L 38 44 L 38 22" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 20 44 L 20 32 L 32 32 L 32 44" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 36 14 Q 46 18 46 28 Q 46 36 40 40" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 40 34 L 40 40 L 46 40" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <h3>Intelligent Remortgage Outreach</h3>
-        <p>The system keeps in touch with your customers throughout their fixed rate period, priming them on the importance of not simply switching to their current lender. At 6 months it books them in at the exact point their lender releases their rate options.</p>
-        <ul><li>Consistent touchpoints throughout fixed rate term</li><li>Clients primed not to automatically switch to lender</li><li>Specific rate release date timing per lender</li><li>Priority booking for complex cases and additional needs</li><li>Adviser turns up informed with situation already gathered</li><li>Consumer Duty covered with regular client touchpoints</li></ul>
-      </div>
-      <div class="journey-card">
-        <div class="journey-icon" style="background:transparent;padding:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" width="52" height="52" style="display:block;"><rect width="52" height="52" rx="10" fill="#101F38"/><path d="M 26 8 L 44 16 L 44 30 Q 44 42 26 48 Q 8 42 8 30 L 8 16 Z" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 17 28 L 24 35 L 35 22" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <h3>Booked Protection Meetings</h3>
-        <p>Conversational AI gathers everything the adviser needs before the meeting so they walk in prepared to close — with the appointment booked directly into the adviser's calendar.</p>
-        <ul><li>Medical and lifestyle information gathered in advance</li><li>Structured pre-meeting summary for adviser</li><li>Books directly into adviser calendar and video conferencing software</li><li>Clients and advisers notified and entered into reminder sequence</li><li>No-show appointments go into a rebooking sequence</li><li>Consumer Duty protection opt-out recorded</li></ul>
-      </div>
-      <div class="journey-card">
-        <div class="journey-icon" style="background:transparent;padding:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" width="52" height="52" style="display:block;"><rect width="52" height="52" rx="10" fill="#101F38"/><path d="M 14 44 L 14 10" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 14 10 L 38 18 L 14 26" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="38" r="3" fill="#59C181"/><circle cx="34" cy="42" r="3" fill="#59C181"/><circle cx="20" cy="42" r="3" fill="#59C181"/></svg></div>
-        <h3>Client Journey Milestones</h3>
-        <p>Keep clients informed and feeling valued at every stage — from IDD to completion — with timely, on-brand messages that reflect your firm.</p>
-        <ul><li>Automated application journey updates — application submitted, offer, completion</li><li>Completion congratulations and review request</li><li>Every message logged for compliance</li></ul>
-      </div>
-      <div class="journey-card">
-        <div class="journey-icon" style="background:transparent;padding:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" width="52" height="52" style="display:block;"><rect width="52" height="52" rx="10" fill="#101F38"/><path d="M 8 8 L 34 8 Q 39 8 39 13 L 39 27 Q 39 32 34 32 L 20 32 L 12 38 L 12 32 Q 8 32 8 27 L 8 13 Q 8 8 13 8 Z" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 18 20 L 44 20 Q 48 20 48 24 L 48 36 Q 48 40 44 40 L 36 40 L 40 46 L 40 40 Q 36 40 36 36 L 30 36" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <h3>Ad-Hoc WhatsApp Messaging</h3>
-        <p>Advisers send individual WhatsApp messages via our app — not their personal phones. Compliant, logged, and part of the client record.</p>
-        <ul><li>Simple app — as easy as personal WhatsApp</li><li>Every message captured and stored</li><li>Adviser notified of every client reply instantly</li><li>Full audit trail maintained automatically</li></ul>
-      </div>
-      <div class="journey-card">
-        <div class="journey-icon" style="background:transparent;padding:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" width="52" height="52" style="display:block;"><rect width="52" height="52" rx="10" fill="#101F38"/><path d="M 26 44 L 26 22" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 26 22 Q 26 10 16 10" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 26 22 Q 26 10 36 10" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 26 32 Q 26 22 18 18" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 26 32 Q 26 22 34 18" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="16" y1="44" x2="36" y2="44" stroke="#59C181" stroke-width="2.5" stroke-linecap="round"/></svg></div>
-        <h3>All Opportunity Follow-Up</h3>
-        <p>Wills, estate planning, and general insurance are often not followed up and maximised. Our AI follows up on these automatically and refers to your team or partners.</p>
-        <ul><li>Booked appointments and information gathering</li><li>Triage to the correct team members or referral partners</li><li>Consistent follow-up so no opportunity is missed</li></ul>
-      </div>
-      <div class="journey-card">
-        <div class="journey-icon" style="background:transparent;padding:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" width="52" height="52" style="display:block;"><rect width="52" height="52" rx="10" fill="#101F38"/><path d="M 12 6 L 36 6 L 44 14 L 44 48 L 12 48 Z" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 36 6 L 36 14 L 44 14" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="22" x2="38" y2="22" stroke="#59C181" stroke-width="2.5" stroke-linecap="round"/><line x1="18" y1="30" x2="38" y2="30" stroke="#59C181" stroke-width="2.5" stroke-linecap="round"/><path d="M 18 38 Q 22 34 26 38 Q 30 42 34 36" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <h3>IDD and Initial Compliance</h3>
-        <p>Every client journey begins compliantly — the Initial Disclosure Document is sent, tracked, and digitally signed via WhatsApp before any advice is given.</p>
-        <ul><li>IDD delivered and signed digitally</li><li>Full audit trail from very first contact</li><li>Compliant document handling throughout</li><li>FCA-ready record of client consent</li></ul>
-      </div>
-      <div class="journey-card">
-        <div class="journey-icon" style="background:transparent;padding:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" width="52" height="52" style="display:block;"><rect width="52" height="52" rx="10" fill="#101F38"/><rect x="8" y="14" width="36" height="32" rx="3" fill="none" stroke="#59C181" stroke-width="2.5"/><line x1="8" y1="24" x2="44" y2="24" stroke="#59C181" stroke-width="2.5" stroke-linecap="round"/><line x1="18" y1="8" x2="18" y2="20" stroke="#59C181" stroke-width="2.5" stroke-linecap="round"/><line x1="34" y1="8" x2="34" y2="20" stroke="#59C181" stroke-width="2.5" stroke-linecap="round"/><path d="M 38 34 Q 46 34 46 42 Q 46 48 40 49" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 38 46 L 40 49 L 37 52" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <h3>No-Show Follow-Ups</h3>
-        <p>When a client misses an appointment, AI follows up automatically — re-engaging them sympathetically and rescheduling before the opportunity is lost.</p>
-        <ul><li>Triggered immediately after no-show</li><li>Empathetic, on-brand messaging</li><li>Rebooks without adviser involvement</li><li>Converts missed appointments to pipeline</li></ul>
-      </div>
-      <div class="journey-card">
-        <div class="journey-icon" style="background:transparent;padding:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" width="52" height="52" style="display:block;"><rect width="52" height="52" rx="10" fill="#101F38"/><path d="M 26 8 L 30 20 L 44 20 L 33 28 L 37 42 L 26 34 L 15 42 L 19 28 L 8 20 L 22 20 Z" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <h3>Post-Completion and Consumer Duty</h3>
-        <p>Regular WhatsApp touchpoints at least every 6 months across the full mortgage term — evidencing Consumer Duty compliance and creating opportunities for additional business and referrals.</p>
-        <ul><li>Evidences Consumer Duty compliance</li><li>At least every 6 months across full term</li><li>Review and referral requests</li><li>Optional branded newsletter add-on</li></ul>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="paper proof"><div class="wrap">
+<blockquote class="pull proof-main">“Our clients are busy people. Most of them don’t have time to talk about their mortgage or their protection during the working day, so they’d reply to us at 7pm and we wouldn’t pick it up until the next morning. Now those conversations turn into booked appointments while we’re closed. We’re seeing bookings come in at times we’d never have reached people before.”<cite>Nicola Schutrups, Managing Director, The Mortgage Hut</cite></blockquote>
+<div class="proof-more">
+<blockquote class="quote">“Very very impressed with our AI Team Member.”<cite>Dale Townsend</cite></blockquote>
+<blockquote class="quote">“Great service and we are working hard together to develop it.”<cite>Ged Finneran</cite></blockquote>
+</div></div></section>
 
-<!-- COMPLIANCE -->
-<section class="compliance" id="compliance">
-  <div class="compliance-inner">
-    <div>
-      <div class="section-eyebrow">FCA Compliance</div>
-      <h2 class="section-title">Your advisers are messaging clients on personal WhatsApp. That's a compliance risk that needs addressing.</h2>
-      <p style="font-size:16px;color:var(--slate);margin-bottom:32px;line-height:1.7;">For firms with multiple advisers, personal WhatsApp use is one of the most significant unmanaged risks in the business. The FCA requires firms to retain all client communications — and a personal phone is completely invisible to your compliance team. Our platform significantly reduces that risk.</p>
-      <div class="alert-box">
-        <h4>⚠ What happens when a complaint arrives?</h4>
-        <p>The FOS may request a full conversation history. If that conversation happened on a personal phone — and the adviser has since left or wiped their device — that evidence is gone. Your firm carries the liability.</p>
-      </div>
-      <div class="alert-box">
-        <h4>⚠ What if the adviser leaves?</h4>
-        <p>Client relationships built on personal WhatsApp walk out the door with them. Every conversation, every context, every commitment — inaccessible to your business overnight.</p>
-      </div>
-      <div class="alert-box">
-        <h4>⚠ Can you see what's actually being said to clients?</h4>
-        <p>Without a centralised system, you have zero visibility of adviser messaging. That's not just a compliance risk — it's a conduct, quality, and reputational risk too.</p>
-      </div>
-    </div>
-    <div class="compliance-solve">
-      <h3>Go Automation puts every WhatsApp conversation on your platform — not their phones.</h3>
-      <div class="solve-item"><div class="solve-icon" style="background:transparent;padding:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" width="52" height="52" style="display:block;"><rect width="52" height="52" rx="10" fill="#101F38"/><path d="M 12 6 L 36 6 L 44 14 L 44 48 L 12 48 Z" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 36 6 L 36 14 L 44 14" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="22" x2="38" y2="22" stroke="#59C181" stroke-width="2.5" stroke-linecap="round"/><line x1="18" y1="30" x2="38" y2="30" stroke="#59C181" stroke-width="2.5" stroke-linecap="round"/><path d="M 18 38 L 24 44 L 34 32" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><p><strong>Advisers use an app, not their personal phone.</strong> They send and receive WhatsApp messages through our simple app. As easy as personal WhatsApp — but every message belongs to the business, not the individual.</p></div></div>
-      <div class="solve-item"><div class="solve-icon" style="background:transparent;padding:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" style="display:block;"><rect width="36" height="36" rx="8" fill="#101F38"/><path d="M 7 8 L 29 8 L 29 28 L 7 28 Z" fill="none" stroke="#59C181" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="11" y1="14" x2="25" y2="14" stroke="#59C181" stroke-width="2" stroke-linecap="round"/><line x1="11" y1="18" x2="25" y2="18" stroke="#59C181" stroke-width="2" stroke-linecap="round"/><path d="M 11 22 L 16 26 L 25 20" fill="none" stroke="#59C181" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><p><strong>Full conversation audit trail.</strong> Every message — AI-generated or sent by an adviser — is logged, timestamped, and searchable. Ready for any FCA or FOS request, immediately.</p></div></div>
-      <div class="solve-item"><div class="solve-icon" style="background:transparent;padding:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" style="display:block;"><rect width="36" height="36" rx="8" fill="#101F38"/><circle cx="18" cy="14" r="7" fill="none" stroke="#59C181" stroke-width="2"/><path d="M 8 30 Q 8 22 18 22 Q 28 22 28 30" fill="none" stroke="#59C181" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 26 10 Q 30 10 30 14 Q 30 18 27 19" fill="none" stroke="#59C181" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="28" y1="8" x2="28" y2="8" stroke="#59C181" stroke-width="2" stroke-linecap="round"/></svg></div><div><p><strong>Advisers notified of every response.</strong> Whether a client replies to an AI journey or an ad-hoc message, the adviser is alerted instantly — no hot lead or urgent reply ever missed.</p></div></div>
-      <div class="solve-item"><div class="solve-icon" style="background:transparent;padding:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" style="display:block;"><rect width="36" height="36" rx="8" fill="#101F38"/><path d="M 7 10 L 29 10 Q 32 10 32 13 L 32 24 Q 32 27 29 27 L 18 27 L 12 32 L 12 27 Q 7 27 7 24 L 7 13 Q 7 10 10 10 Z" fill="none" stroke="#59C181" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="13" y1="17" x2="27" y2="17" stroke="#59C181" stroke-width="2" stroke-linecap="round"/><line x1="13" y1="21" x2="22" y2="21" stroke="#59C181" stroke-width="2" stroke-linecap="round"/></svg></div><div><p><strong>Management oversight built in.</strong> Review any conversation, spot-check adviser messaging, and ensure your team is on-message and on-brand at all times.</p></div></div>
-      <div class="solve-item"><div class="solve-icon" style="background:transparent;padding:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" style="display:block;"><rect width="36" height="36" rx="8" fill="#101F38"/><path d="M 10 8 L 26 8 L 30 12 L 30 30 L 10 30 Z" fill="none" stroke="#59C181" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 26 8 L 26 12 L 30 12" fill="none" stroke="#59C181" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="14" y1="16" x2="26" y2="16" stroke="#59C181" stroke-width="2" stroke-linecap="round"/><line x1="14" y1="20" x2="26" y2="20" stroke="#59C181" stroke-width="2" stroke-linecap="round"/><path d="M 14 24 L 18 28 L 24 22" fill="none" stroke="#59C181" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><p><strong>Digitally signed documents, compliantly.</strong> From IDD at the start of the journey through to documents throughout — send, track, and receive compliant digital signatures all within the platform.</p></div></div>
-      <div class="fca-badge">✓ Significantly reduces compliance risk</div>
-    </div>
-  </div>
-</section>
+<section class="founder"><div class="wrap fgrid">
 
-<!-- SECURITY & GDPR -->
-<section id="security" style="background:var(--navy);padding:100px 24px;">
-  <div class="container">
-    <div class="section-eyebrow" style="color:var(--green);">Security &amp; Data Protection</div>
-    <h2 class="section-title" style="color:white;">Your clients' data is in safe hands.</h2>
-    <p class="section-sub" style="color:rgba(255,255,255,.85);margin-bottom:48px;">As a data processor handling personal information on behalf of regulated firms, we operate to the standards your clients and the FCA would expect. Data security and UK GDPR compliance are built into everything we do.</p>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:40px;">
-      <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius-lg);padding:28px;">
-        <div style="margin-bottom:14px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" width="52" height="52" style="display:block;"><rect width="52" height="52" rx="10" fill="#101F38"/><path d="M 12 8 L 40 8 L 40 36 L 28 36 L 22 44 L 22 36 L 12 36 Z" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="20" y1="18" x2="32" y2="18" stroke="#59C181" stroke-width="2.5" stroke-linecap="round"/><line x1="20" y1="24" x2="32" y2="24" stroke="#59C181" stroke-width="2.5" stroke-linecap="round"/><line x1="20" y1="30" x2="28" y2="30" stroke="#59C181" stroke-width="2.5" stroke-linecap="round"/></svg></div>
-        <h4 style="font-family:var(--font-display);font-size:16px;font-weight:700;color:white;margin-bottom:10px;">UK GDPR Compliant</h4>
-        <p style="font-size:14px;color:rgba(255,255,255,.82);line-height:1.7;">We operate in full accordance with UK GDPR and the Data Protection Act 2018. Our obligations as a data processor are set out in a Data Processing Agreement provided to every client.</p>
-      </div>
-      <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius-lg);padding:28px;">
-        <div style="margin-bottom:14px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" width="52" height="52" style="display:block;"><rect width="52" height="52" rx="10" fill="#101F38"/><path d="M 26 8 L 44 16 L 44 30 Q 44 42 26 48 Q 8 42 8 30 L 8 16 Z" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 17 28 L 24 35 L 35 22" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <h4 style="font-family:var(--font-display);font-size:16px;font-weight:700;color:white;margin-bottom:10px;">Secure Infrastructure</h4>
-        <p style="font-size:14px;color:rgba(255,255,255,.82);line-height:1.7;">All data is stored on secure, encrypted, cloud-hosted infrastructure with role-based access controls, regular security monitoring, and automatic backups.</p>
-      </div>
-      <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius-lg);padding:28px;">
-        <div style="margin-bottom:14px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" width="52" height="52" style="display:block;"><rect width="52" height="52" rx="10" fill="#101F38"/><circle cx="26" cy="26" r="16" fill="none" stroke="#59C181" stroke-width="2.5"/><path d="M 26 10 L 26 8" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 34 14 L 36 12" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 40 22 L 42 20" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 18 14 L 16 12" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 12 22 L 10 20" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 20 26 L 26 20 L 32 26 L 26 32 Z" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <h4 style="font-family:var(--font-display);font-size:16px;font-weight:700;color:white;margin-bottom:10px;">Your Data, Your Purpose</h4>
-        <p style="font-size:14px;color:rgba(255,255,255,.82);line-height:1.7;">Data is processed solely for the purpose of delivering your contracted services and is never used for any other purpose without your explicit instruction. You remain the Data Controller at all times.</p>
-      </div>
-      <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius-lg);padding:28px;">
-        <div style="margin-bottom:14px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" width="52" height="52" style="display:block;"><rect width="52" height="52" rx="10" fill="#101F38"/><rect x="10" y="14" width="32" height="26" rx="4" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 18 14 L 18 20 M 34 14 L 34 20" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="8" width="16" height="12" rx="4" fill="none" stroke="#59C181" stroke-width="2.5"/><line x1="16" y1="28" x2="36" y2="28" stroke="#59C181" stroke-width="2.5" stroke-linecap="round"/><line x1="16" y1="34" x2="28" y2="34" stroke="#59C181" stroke-width="2.5" stroke-linecap="round"/></svg></div>
-        <h4 style="font-family:var(--font-display);font-size:16px;font-weight:700;color:white;margin-bottom:10px;">AI Processing — Transparently</h4>
-        <p style="font-size:14px;color:rgba(255,255,255,.82);line-height:1.7;">Our platform uses AI services provided by OpenAI to classify, summarise and extract information from the documents and messages you process. We select AI providers on terms that prohibit using your data to train their publicly available models, and AI processing operates only within the workflows we have configured for your contracted services.</p>
-      </div>
-      <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius-lg);padding:28px;">
-        <div style="margin-bottom:14px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" width="52" height="52" style="display:block;"><rect width="52" height="52" rx="10" fill="#101F38"/><path d="M 12 6 L 36 6 L 44 14 L 44 48 L 12 48 Z" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 36 6 L 36 14 L 44 14" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="22" x2="38" y2="22" stroke="#59C181" stroke-width="2.5" stroke-linecap="round"/><line x1="18" y1="30" x2="38" y2="30" stroke="#59C181" stroke-width="2.5" stroke-linecap="round"/><line x1="18" y1="38" x2="30" y2="38" stroke="#59C181" stroke-width="2.5" stroke-linecap="round"/></svg></div>
-        <h4 style="font-family:var(--font-display);font-size:16px;font-weight:700;color:white;margin-bottom:10px;">Full Audit Trail</h4>
-        <p style="font-size:14px;color:rgba(255,255,255,.82);line-height:1.7;">Every WhatsApp conversation is logged, timestamped, and searchable. You always have a complete, evidenced record of all client communications on your platform — ready for any FCA or FOS request.</p>
-      </div>
-      <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius-lg);padding:28px;">
-        <div style="margin-bottom:14px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" width="52" height="52" style="display:block;"><rect width="52" height="52" rx="10" fill="#101F38"/><path d="M 12 8 L 40 8 L 40 36 L 28 36 L 22 44 L 22 36 L 12 36 Z" fill="none" stroke="#59C181" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="20" y1="18" x2="32" y2="18" stroke="#59C181" stroke-width="2.5" stroke-linecap="round"/><line x1="20" y1="24" x2="32" y2="24" stroke="#59C181" stroke-width="2.5" stroke-linecap="round"/><line x1="20" y1="30" x2="28" y2="30" stroke="#59C181" stroke-width="2.5" stroke-linecap="round"/></svg></div>
-        <h4 style="font-family:var(--font-display);font-size:16px;font-weight:700;color:white;margin-bottom:10px;">Clean Exit, Always</h4>
-        <p style="font-size:14px;color:rgba(255,255,255,.82);line-height:1.7;">On termination of your contract, your data is returned or securely deleted at your instruction, and no personal data is retained beyond what is legally required. We keep only short document-type descriptions that contain no personal data — never names, account numbers, dates or amounts.</p>
-      </div>
-    </div>
-    <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;">
-      <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(89,193,129,.1);border:1px solid rgba(89,193,129,.2);color:var(--green);font-size:13px;font-weight:600;padding:10px 20px;border-radius:var(--radius-pill);">✓ UK GDPR Compliant</div>
-      <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(89,193,129,.1);border:1px solid rgba(89,193,129,.2);color:var(--green);font-size:13px;font-weight:600;padding:10px 20px;border-radius:var(--radius-pill);">✓ Data Processing Agreement provided</div>
-      <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(89,193,129,.1);border:1px solid rgba(89,193,129,.2);color:var(--green);font-size:13px;font-weight:600;padding:10px 20px;border-radius:var(--radius-pill);">✓ You remain Data Controller</div>
-      <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(89,193,129,.1);border:1px solid rgba(89,193,129,.2);color:var(--green);font-size:13px;font-weight:600;padding:10px 20px;border-radius:var(--radius-pill);">✓ Secure cloud infrastructure</div>
-    </div>
-    <div style="margin-top:32px;text-align:center;">
-      <p style="font-size:14px;color:rgba(255,255,255,.65);">Read our full <a href="privacy-policy.html" target="_blank" style="color:var(--green);text-decoration:none;font-weight:600;">Privacy Policy</a>, <a href="data-processing-agreement.html" target="_blank" style="color:var(--green);text-decoration:none;font-weight:600;">Data Processing Agreement</a> and <a href="cookie-policy.html" target="_blank" style="color:var(--green);text-decoration:none;font-weight:600;">Cookie Policy</a>.</p>
-    </div>
-  </div>
-</section>
+<div>
+<blockquote class="pull">“I built this because I lived that problem.”</blockquote>
+<p class="sig">Annmarie Baylan, founder, former mortgage broker</p>
+<div class="prose"><p>As a broker, Annmarie had hundreds of clients on different end dates and no realistic way to follow every one up by hand. So she brought together AI and software specialists to build the help she wished she'd had.</p></div>
+<p class="press">As featured in <a href="https://www.financialreporter.co.uk/former-broker-builds-platform-to-fight-back-against-lender-control-of-the-remortgage-market.html">Financial Reporter</a> and <a href="https://www.mpamag.com/uk/mortgage-industry/technology/how-ai-can-close-the-remortgage-gap-for-brokers/582961">Mortgage Introducer</a></p>
+</div></div></section>
 
-<!-- CONSUMER DUTY -->
-<section class="consumer-duty" id="consumer-duty">
-  <div class="cd-inner">
-    <div>
-      <div class="cd-badge">🏛 FCA Consumer Duty</div>
-      <div class="section-eyebrow">Post-completion client care</div>
-      <h2 class="section-title">Consumer Duty requires ongoing client contact. Most brokers aren't doing it.</h2>
-      <p style="font-size:16px;color:var(--slate);margin-bottom:20px;line-height:1.7;">The FCA's Consumer Duty regulation, in force since July 2023, requires firms to demonstrate good client outcomes throughout the product lifecycle — not just at point of sale. Staying in touch post-completion isn't optional, it's prescribed. Most brokers are not evidencing this and are technically exposed.</p>
-      <p style="font-size:16px;color:var(--slate);margin-bottom:32px;line-height:1.7;">We build automated WhatsApp touchpoints that contact clients at least every 6 months across their fixed rate period — whether that's 2, 5, or 10 years. Every touchpoint is logged as evidence of Consumer Duty compliance and creates natural opportunities for additional funding, finance requirements, general insurance, estate planning, and referrals.</p>
-      <div style="background:var(--navy);border-radius:var(--radius-lg);padding:28px 32px;">
-        <p style="font-size:14px;color:rgba(255,255,255,.88);line-height:1.7;margin-bottom:12px;">Optional add-on: <span style="color:var(--green);font-weight:600;">branded newsletters, birthday and holiday messages, and market updates</span> delivered via WhatsApp, personalised to your brokerage. Keeps your firm front of mind between mortgage cycles and generates referrals.</p>
-        <p style="font-size:13px;color:rgba(255,255,255,.65);">Available as an additional service — ask us about this on your demo call.</p>
-      </div>
-    </div>
-    <div class="cd-touchpoints">
-      <div style="font-size:13px;font-weight:600;color:var(--slate);letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px;">Your post-completion journey</div>
-      <div class="cd-touchpoint"><div class="cd-num">1</div><div><h5>Completion congratulations</h5><p>A warm, branded WhatsApp message on completion day. Makes clients feel valued and sets the tone for a long-term relationship.</p></div></div>
-      <div class="cd-touchpoint"><div class="cd-num">2</div><div><h5>Regular check-ins — at least every 6 months</h5><p>Automated touchpoints across the full mortgage term checking everything is going well, surfacing changes in circumstances, and creating natural opportunities for additional funding, GI, estate planning, or referrals.</p></div></div>
-      <div class="cd-touchpoint"><div class="cd-num">3</div><div><h5>Market updates</h5><p>Personalised updates on the mortgage market and how rate changes may affect their current deal — positioning your adviser as a trusted, proactive expert throughout the term.</p></div></div>
-      <div class="cd-touchpoint"><div class="cd-num">4</div><div><h5>Intelligent remortgage outreach</h5><p>Clients with additional needs are contacted and booked 6 months before their rate ends. Straightforward remortgages are contacted at 6 months but booked on the lender release date — so your adviser has the actual rate to reference.</p></div></div>
-      <div class="cd-touchpoint"><div class="cd-num">5</div><div><h5>Review and referral request</h5><p>At the right moment, AI asks happy clients for a Google review and a referral — turning your back book into your best source of new business.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section class="hiw" style="padding:100px 24px;">
-  <div class="container">
-    <div style="text-align:center;margin-bottom:64px;">
-      <div class="section-eyebrow" style="color:var(--green);">How it works</div>
-      <h2 class="section-title" style="color:white;">Up and running in days, not months.</h2>
-      <p class="section-sub" style="color:rgba(255,255,255,.85);margin:0 auto;">We handle the setup, integrations, and ongoing optimisation. You review and approve — then watch the results come in.</p>
-    </div>
-    <div class="hiw-steps">
-      <div class="hiw-step"><div class="hiw-num">1</div><h4>We Learn Your Business</h4><p>We immerse ourselves in your brand, tone, compliance requirements, and sales objectives before crafting a single message.</p></div>
-      <div class="hiw-step"><div class="hiw-num">2</div><h4>We Build Your Journeys</h4><p>Custom WhatsApp AI journeys built, tested, and refined — with your knowledge base loaded and your firm's voice throughout.</p></div>
-      <div class="hiw-step"><div class="hiw-num">3</div><h4>We Connect Everything</h4><p>WhatsApp Business account setup, calendar integrations, video meeting links, your CRM — all technical setup handled by us.</p></div>
-      <div class="hiw-step"><div class="hiw-num">4</div><h4>We Manage and Improve</h4><p>Ongoing monitoring and optimisation. We're a long-term partner committed to improving your results — not a platform you're left to manage alone.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- INTEGRATIONS -->
-<section id="integrations" style="padding:100px 24px;">
-  <div class="container">
-    <div class="section-eyebrow">Integrations</div>
-    <h2 class="section-title">Works alongside your existing systems.</h2>
-    <p class="section-sub">You don't need to change how you work. We integrate with your calendar, CRM, and communication tools — or you can use our mortgage-optimised CRM and calendar system free of charge.</p>
-    <div class="intg-grid">
-      <div class="intg-pill"><div class="intg-icon">📅</div> Microsoft Outlook</div>
-      <div class="intg-pill"><div class="intg-icon">📧</div> Google Gmail</div>
-      <div class="intg-pill"><div class="intg-icon">📹</div> Microsoft Teams</div>
-      <div class="intg-pill"><div class="intg-icon">🎥</div> Zoom</div>
-      <div class="intg-pill"><div class="intg-icon">📞</div> Google Meet</div>
-      <div class="intg-pill"><div class="intg-icon">💬</div> WhatsApp Business</div>
-      <div class="intg-pill"><div class="intg-icon">🏠</div> Your CRM</div>
-      <div class="intg-pill"><div class="intg-icon">🔗</div> Lead Gen Platforms</div>
-    </div>
-    <p style="font-size:14px;color:var(--slate);margin-top:28px;text-align:center;">Don't see your system? We connect to almost anything. <a href="#contact" style="color:var(--green);font-weight:600;">Ask us.</a></p>
-  </div>
-</section>
-
-<!-- TESTIMONIALS -->
-<section style="background:var(--offwhite);padding:100px 24px;">
-  <div class="container">
-    <div class="section-eyebrow">What brokers say</div>
-    <h2 class="section-title">Early results from our clients.</h2>
-    <p class="section-sub">We're a growing business and proud of the results we're already seeing. Here's what our clients are telling us.</p>
-    <div class="testi-grid">
-      <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Very very impressed with our AI Team Member. The speed of response to new leads has completely changed our conversion rate. Leads are being engaged before we've even had a chance to pick up the phone."</p><div class="testi-author"><div class="testi-avatar">DT</div><div><div class="testi-name">Dale Townsend</div></div></div></div>
-      <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"We partnered with Go Automation to enhance our lead management strategy, and they truly exceeded expectations. I highly recommend them to any business looking to strengthen their lead generation and implement AI solutions."</p><div class="testi-author"><div class="testi-avatar">KM</div><div><div class="testi-name">Karolina Mallows</div></div></div></div>
-      <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Great service and we are working hard together to develop it. Results are improving every day. The ongoing optimisation means it just keeps getting better — it truly feels like a partnership."</p><div class="testi-author"><div class="testi-avatar">GF</div><div><div class="testi-name">Ged Finneran</div></div></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- PRICING -->
-<section class="pricing" id="pricing">
-  <div class="container">
-    <div style="text-align:center;margin-bottom:56px;">
-      <div class="section-eyebrow">Pricing</div>
-      <h2 class="section-title">Simple pricing. No long contracts.</h2>
-      <p class="section-sub" style="margin:0 auto;">No setup fee on our standard packages. Pay your first month and we get straight to work — building your journeys, connecting your systems, and getting you live. We work on a one month's notice rolling contract. For larger firms needing a bespoke build, we agree a fixed consultation and build fee and terms up front.</p>
-    </div>
-    <div style="overflow-x:auto;">
-      <table style="width:100%;max-width:860px;margin:0 auto;border-collapse:collapse;font-family:var(--font-body);">
-        <thead>
-          <tr>
-            <th style="padding:16px 20px;text-align:left;font-size:13px;font-weight:600;color:var(--slate);background:var(--offwhite);border-radius:var(--radius) 0 0 0;">Firm size</th>
-            <th style="padding:16px 20px;text-align:left;font-size:13px;font-weight:600;color:var(--slate);background:var(--offwhite);">Remortgage AI</th>
-            <th style="padding:16px 20px;text-align:left;font-size:13px;font-weight:600;color:white;background:var(--navy);border-radius:0 var(--radius) 0 0;">Full Suite <span style="background:var(--green);color:white;font-size:10px;padding:2px 8px;border-radius:var(--radius-pill);margin-left:6px;">Most popular</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr style="border-bottom:1px solid var(--border);">
-            <td style="padding:16px 20px;font-size:14px;color:var(--slate);">Up to 5 advisers</td>
-            <td style="padding:16px 20px;"><span style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--navy);">£597</span><span style="font-size:12px;color:var(--slate);">/month</span></td>
-            <td style="padding:16px 20px;background:rgba(16,31,56,.03);"><span style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--navy);">£1,297</span><span style="font-size:12px;color:var(--slate);">/month</span></td>
-          </tr>
-          <tr style="border-bottom:1px solid var(--border);">
-            <td style="padding:16px 20px;font-size:14px;color:var(--slate);">6–10 advisers</td>
-            <td style="padding:16px 20px;"><span style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--navy);">£797</span><span style="font-size:12px;color:var(--slate);">/month</span></td>
-            <td style="padding:16px 20px;background:rgba(16,31,56,.03);"><span style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--navy);">£1,597</span><span style="font-size:12px;color:var(--slate);">/month</span></td>
-          </tr>
-          <tr style="border-bottom:1px solid var(--border);">
-            <td style="padding:16px 20px;font-size:14px;color:var(--slate);">11–20 advisers</td>
-            <td style="padding:16px 20px;"><span style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--navy);">£997</span><span style="font-size:12px;color:var(--slate);">/month</span></td>
-            <td style="padding:16px 20px;background:rgba(16,31,56,.03);"><span style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--navy);">£1,997</span><span style="font-size:12px;color:var(--slate);">/month</span></td>
-          </tr>
-          <tr>
-            <td style="padding:16px 20px;font-size:14px;color:var(--slate);">20+ advisers</td>
-            <td style="padding:16px 20px;font-size:14px;color:var(--slate);font-style:italic;">Talk to us</td>
-            <td style="padding:16px 20px;background:rgba(16,31,56,.03);font-size:14px;color:var(--slate);font-style:italic;">Talk to us</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p style="text-align:center;margin-top:24px;font-size:13px;color:var(--slate);max-width:720px;margin-left:auto;margin-right:auto;line-height:1.7;">All prices exclude VAT. No setup fee on standard packages. Bespoke builds for firms with 20+ advisers are quoted individually. Back book onboarding: typical one-off cost from £150, quoted per client depending on data volume. WhatsApp usage above plan allowance passed through at cost. Full suite clients receive our mortgage CRM free of charge. <a href="#contact" style="color:var(--green);font-weight:600;">Talk to us about your specific needs →</a></p>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section style="padding:100px 24px;">
-  <div class="container">
-    <div style="text-align:center;margin-bottom:56px;">
-      <div class="section-eyebrow">FAQs</div>
-      <h2 class="section-title">Questions brokers ask us.</h2>
-    </div>
-    <div class="faq-list">
-      <div class="faq-item open">
-        <button class="faq-q" onclick="toggleFaq(this)">What if some of my clients aren't on WhatsApp?<span class="faq-chevron">▾</span></button>
-        <div class="faq-a">With over 40 million WhatsApp users in the UK — around 60% of the entire population — the vast majority of your clients are already there. For the small number who aren't, the system automatically notifies the adviser so they can follow up directly by phone or email. No client falls through the cracks.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">Do my advisers need to use your CRM?<span class="faq-chevron">▾</span></button>
-        <div class="faq-a">No. We integrate with your existing CRM and tools. Our AI journeys work alongside whatever you're already using. That said, if you take the full suite of AI journeys, you can use our mortgage-optimised CRM free of charge.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">How does this address FCA compliance and Consumer Duty?<span class="faq-chevron">▾</span></button>
-        <div class="faq-a">Every WhatsApp message — AI-generated or sent by an adviser via the app — is captured, timestamped, and stored centrally. You always have a full, searchable conversation history. For Consumer Duty, our post-completion touchpoint journeys running at least every 6 months across the full fixed rate term create an evidenced record of ongoing client engagement. If the FCA or FOS requests records, you can produce them immediately.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">Why can't advisers just use their personal WhatsApp?<span class="faq-chevron">▾</span></button>
-        <div class="faq-a">For any firm with multiple advisers this creates serious compliance exposure. If a complaint arrives and the FOS requests a full conversation history — and it's on a personal phone that's been wiped or belongs to someone who's left — that evidence is gone and your firm is liable. Our platform significantly reduces that risk, and advisers find the app just as easy to use as their personal phone.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">How does the remortgage booking work?<span class="faq-chevron">▾</span></button>
-        <div class="faq-a">The system contacts clients throughout their fixed rate term to educate them on the importance of not switching to their current lender without a full review. At 6 months before their deal ends, the AI initiates appointment booking timed to the lender's rate release date — so your adviser has the actual rate to reference. Clients with additional needs or complex circumstances are booked as a priority at the 6-month point. Every appointment is productive and relevant, with updated information on the client's circumstances provided to the adviser before the meeting.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">How is the AI customised to sound like our firm?<span class="faq-chevron">▾</span></button>
-        <div class="faq-a">Our team spends time understanding your brand voice, your clients, and your compliance requirements before writing a single message. Your knowledge base — your services, your team, your products — is loaded into the AI. Every journey is tested and refined before going live. Clients receiving messages will feel like they're talking to your firm, not a generic chatbot.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">How does appointment booking work with our calendar?<span class="faq-chevron">▾</span></button>
-        <div class="faq-a">We integrate directly with Outlook and Google calendars. The AI sees live adviser availability, offers suitable slots to clients over WhatsApp, and pushes confirmed bookings into the calendar — including Zoom, Google Meet, or Teams meeting links. Your advisers never need to get involved until the appointment itself.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">What happens if we want to add or change a journey later?<span class="faq-chevron">▾</span></button>
-        <div class="faq-a">Changes and additions after go-live are quoted separately depending on the scope of work involved. Minor tweaks are straightforward; new journeys require build time and are priced accordingly. This keeps your monthly fee predictable and ensures any additions are properly scoped and delivered.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<div class="cta-section">
-  <div class="container">
-    <h2>Ready to start collecting the income already sitting in your business?</h2>
-    <p>Book a free 15-minute conversation to see if we're a good fit for each other. No commitment, no pressure.</p>
-    <a href="#contact" class="btn-primary" style="font-size:18px;padding:18px 40px;">Book a Free Chat →</a>
-  </div>
-</div>
-
-<!-- CONTACT -->
-<section class="contact" id="contact">
-  <div class="contact-inner">
-    <div>
-      <div class="section-eyebrow">Get in touch</div>
-      <h3 style="font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--navy);margin-bottom:16px;">Let's talk about your brokerage.</h3>
-      <p style="font-size:16px;color:var(--slate);margin-bottom:32px;line-height:1.7;">Tell us about your firm and what you're trying to achieve. We'll have a quick 15-minute chat to see if we're the right fit — no commitment required.</p>
-      <div class="contact-detail"><div class="contact-detail-icon" style="background:transparent;padding:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" style="display:block;"><rect width="44" height="44" rx="10" fill="#101F38"/><path d="M 5 14 L 39 14 Q 42 14 42 17 L 42 36 Q 42 39 39 39 L 5 39 Q 2 39 2 36 L 2 17 Q 2 14 5 14 Z" fill="none" stroke="#59C181" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="2" y1="22" x2="42" y2="22" stroke="#59C181" stroke-width="2.2" stroke-linecap="round"/><line x1="14" y1="8" x2="14" y2="18" stroke="#59C181" stroke-width="2.2" stroke-linecap="round"/><line x1="30" y1="8" x2="30" y2="18" stroke="#59C181" stroke-width="2.2" stroke-linecap="round"/><circle cx="14" cy="30" r="2.5" fill="#59C181"/><circle cx="22" cy="30" r="2.5" fill="#59C181"/><circle cx="30" cy="30" r="2.5" fill="#59C181"/></svg></div><div class="contact-detail-text"><strong>Email us</strong>hello@goautomation.ai</div></div>
-      <div class="contact-detail"><div class="contact-detail-icon" style="background:transparent;padding:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" style="display:block;"><rect width="44" height="44" rx="10" fill="#EAF7EF"/><path d="M 5 14 L 39 14 Q 42 14 42 17 L 42 36 Q 42 39 39 39 L 5 39 Q 2 39 2 36 L 2 17 Q 2 14 5 14 Z" fill="none" stroke="#59C181" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="2" y1="22" x2="42" y2="22" stroke="#59C181" stroke-width="2.2" stroke-linecap="round"/><line x1="14" y1="8" x2="14" y2="18" stroke="#59C181" stroke-width="2.2" stroke-linecap="round"/><line x1="30" y1="8" x2="30" y2="18" stroke="#59C181" stroke-width="2.2" stroke-linecap="round"/><circle cx="14" cy="30" r="2.5" fill="#59C181"/><circle cx="22" cy="30" r="2.5" fill="#59C181"/><circle cx="30" cy="30" r="2.5" fill="#59C181"/></svg></div><div class="contact-detail-text"><strong>Book a 15-minute chat</strong>Choose a time that suits you — we'll send a calendar invite with a video meeting link</div></div>
-      <div style="margin-top:32px;padding:24px;background:var(--navy);border-radius:var(--radius-lg);">
-        <p style="font-size:14px;color:rgba(255,255,255,.88);line-height:1.7;"><span style="color:var(--green);font-weight:600;">No pressure.</span> A 15-minute call is all it takes to know whether this is right for your firm. If it is, we'll take it from there. If it isn't, we'll tell you honestly.</p>
-      </div>
-    </div>
-    <div class="contact-form">
-      <h3 style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--navy);margin-bottom:28px;">Book a Free 15-Minute Chat</h3>
-      <div class="form-row">
-        <div class="form-group"><label>First name</label><input type="text" placeholder=""></div>
-        <div class="form-group"><label>Last name</label><input type="text" placeholder=""></div>
-      </div>
-      <div class="form-group"><label>Brokerage name</label><input type="text" placeholder=""></div>
-      <div class="form-group"><label>Number of advisers</label>
-        <select><option value="">Select</option><option>1-2 advisers</option><option>3-5 advisers</option><option>6-10 advisers</option><option>11-20 advisers</option><option>20+ advisers</option></select>
-      </div>
-      <div class="form-group"><label>Email</label><input type="email" placeholder=""></div>
-      <div class="form-group"><label>Phone</label><input type="tel" placeholder=""></div>
-      <div class="form-group"><label>What are you most interested in?</label>
-        <select><option value="">Select an option</option><option>Lead follow-up and conversion</option><option>WhatsApp compliance solution</option><option>Protection AI</option><option>Intelligent remortgage outreach</option><option>Consumer Duty post-completion journeys</option><option>Full suite</option></select>
-      </div>
-      <div class="form-group"><label>Anything else you'd like us to know?</label><textarea placeholder=""></textarea></div>
-      <div class="form-consent"><input type="checkbox" id="consent"><label for="consent">I agree to receive communication from Go Automation via email, phone, or WhatsApp in relation to my enquiry.</label></div>
-      <button type="button" class="btn-submit" onclick="submitForm()">Book My 15-Minute Chat →</button>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <a href="#" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
-          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+PHBhdGggZD0iTTAgMjU2QTI1NiAyNTYgMCAwIDEgMjU2IDBBMjU2IDI1NiAwIDAgMSA1MTIgMjU2QTI1NiAyNTYgMCAwIDEgMjU2IDUxMkgyMlEwIDUxMiAwIDQ5MFoiIGZpbGw9IiM1OUMxODEiLz48cGF0aCBkPSJNMjA2LjYgMjI5LjlRMjAyLjcgMjIyLjcgMTk1LjQgMjE4LjlRMTg4LjEgMjE1LjEgMTc4LjMgMjE1LjFRMTYxLjMgMjE1LjEgMTUxIDIyNi4zUTE0MC44IDIzNy40IDE0MC44IDI1Ni4xUTE0MC44IDI3NiAxNTEuNiAyODcuMlExNjIuMyAyOTguMyAxODEuMiAyOTguM1ExOTQuMSAyOTguMyAyMDMgMjkxLjhRMjExLjkgMjg1LjIgMjE2IDI3Mi45SDE3MS41VjI0Ny4xSDI0Ny44VjI3OS43UTI0My45IDI5Mi44IDIzNC42IDMwNC4xUTIyNS4yIDMxNS4zIDIxMC45IDMyMi4zUTE5Ni42IDMyOS4zIDE3OC41IDMyOS4zUTE1Ny4yIDMyOS4zIDE0MC41IDMyMFExMjMuOCAzMTAuNiAxMTQuNCAyOTRRMTA1LjEgMjc3LjQgMTA1LjEgMjU2LjFRMTA1LjEgMjM0LjggMTE0LjQgMjE4LjFRMTIzLjggMjAxLjQgMTQwLjQgMTkyUTE1NyAxODIuNyAxNzguMyAxODIuN1EyMDQuMSAxODIuNyAyMjEuOSAxOTUuMlEyMzkuNiAyMDcuNyAyNDUuMyAyMjkuOVpNMjU5LjMgMjU1LjlRMjU5LjMgMjM0LjggMjY5LjIgMjE4UTI3OS4yIDIwMS4yIDI5Ni4xIDE5MS43UTMxMyAxODIuMyAzMzMuMyAxODIuM1EzNTMuNiAxODIuMyAzNzAuNSAxOTEuN1EzODcuNCAyMDEuMiAzOTcuMSAyMThRNDA2LjkgMjM0LjggNDA2LjkgMjU1LjlRNDA2LjkgMjc3IDM5NyAyOTMuOVEzODcuMiAzMTAuOCAzNzAuNCAzMjAuM1EzNTMuNiAzMjkuNyAzMzMuMyAzMjkuN1EzMTMgMzI5LjcgMjk2LjEgMzIwLjNRMjc5LjIgMzEwLjggMjY5LjIgMjkzLjlRMjU5LjMgMjc3IDI1OS4zIDI1NS45Wk0zNzEuMiAyNTUuOVEzNzEuMiAyMzYuOCAzNjAuOSAyMjUuNVEzNTAuNSAyMTQuMSAzMzMuMyAyMTQuMVEzMTUuOSAyMTQuMSAzMDUuNSAyMjUuNFEyOTUuMiAyMzYuNiAyOTUuMiAyNTUuOVEyOTUuMiAyNzUgMzA1LjUgMjg2LjNRMzE1LjkgMjk3LjcgMzMzLjMgMjk3LjdRMzUwLjUgMjk3LjcgMzYwLjkgMjg2LjJRMzcxLjIgMjc0LjggMzcxLjIgMjU1LjlaIiBmaWxsPSIjRkZGRkZGIi8+PC9zdmc+" alt="Go" style="height:40px;width:40px;border-radius:0;object-fit:contain;">
-          <div>
-            <div style="font-family:var(--font-display);font-weight:700;font-size:19px;color:white;line-height:1.1;">Automation</div>
-            <div style="font-size:13px;font-weight:600;color:var(--green);letter-spacing:0.04em;">WhatsApp AI &amp; Human Messaging</div>
-          </div>
-        </a>
-        <p>AI-powered WhatsApp journeys for mortgage brokers. Collect the income already in your business — and significantly reduce your firm's compliance risk.</p>
-        <div class="footer-contact">✉ hello@goautomation.ai</div>
-      </div>
-      <div class="footer-col">
-        <h5>Services</h5>
-        <a href="#journeys">Lead Follow-Up AI</a>
-        <a href="#journeys">WhatsApp Journeys</a>
-        <a href="#journeys">Protection Fact Find</a>
-        <a href="#journeys">Remortgage Outreach</a>
-        <a href="#consumer-duty">Consumer Duty Care</a>
-      </div>
-      <div class="footer-col">
-        <h5>Company</h5>
-        <a href="#">About Us</a>
-        <a href="#">Case Studies</a>
-        <a href="#">Blog</a>
-        <a href="#contact">Contact</a>
-      </div>
-      <div class="footer-col">
-        <h5>Legal</h5>
-        <a href="privacy-policy.html" target="_blank">Privacy Policy</a>
-        <a href="terms.html" target="_blank">Terms &amp; Conditions</a>
-        <a href="cookie-policy.html" target="_blank">Cookie Policy</a>
-<a href="#" class="cky-banner-element">Cookie Preferences</a>
-        <a href="data-processing-agreement.html" target="_blank">Data Processing Agreement</a>
-<a href="subprocessors.html" target="_blank">Sub-Processors</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>© 2025 Go Automation AI Ltd. All rights reserved. All prices exclude VAT.</p>
-      <div class="footer-legal">
-        <a href="privacy-policy.html" target="_blank">Privacy Policy</a>
-        <a href="terms.html" target="_blank">Terms &amp; Conditions</a>
-        <a href="cookie-policy.html" target="_blank">Cookie Policy</a>
-<a href="#" class="cky-banner-element">Cookie Preferences</a>
-        <a href="data-processing-agreement.html" target="_blank">Data Processing Agreement</a>
-<a href="subprocessors.html" target="_blank">Sub-Processors</a>
-      </div>
-    </div>
-    <div class="footer-reg">
-      Go Automation AI Ltd &mdash; Registered in England and Wales &mdash; Company No. 14400611 &mdash; VAT No. GB485558833 &mdash; Registered office: Suite A4, Skylon Court, Coldnose Road, Rotherwas, Hereford, England, HR2 6JS
-    </div>
-  </div>
-</footer>
-
-<script>
-  function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');}
-  function closeMenu(){document.getElementById('mobileMenu').classList.remove('open');}
-  function toggleFaq(btn){btn.parentElement.classList.toggle('open');}
-
-  async function submitForm() {
-    // Collect form data
-    var fields = document.querySelectorAll('.contact-form input, .contact-form select, .contact-form textarea');
-    var data = {};
-    var labels = ['first_name','last_name','company_name','adviser_count','email','phone','interest','message'];
-    fields.forEach(function(f, i){ if(labels[i]) data[labels[i]] = f.value; });
-
-    // Basic validation
-    if(!data.first_name || !data.email) {
-      alert('Please enter your name and email address.');
-      return;
-    }
-
-    // Add tag and source
-    data.tags = 'website lead';
-    data.source = 'Go Automation Website';
-
-    // POST to GHL Inbound Webhook (Website Lead Form workflow)
-    var WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/PtM2395FzM037y7k8k6O/webhook-trigger/7b494d0c-6fa5-4c6e-bbc3-82edfe1ac358';
-
-    try {
-      // Send as form-urlencoded. A URLSearchParams body makes the browser
-      // set a CORS-safelisted Content-Type, so it survives mode:'no-cors'.
-      // (application/json does NOT: no-cors strips that header and downgrades
-      // it to text/plain, which the GHL webhook rejects — dropping the data.)
-      var body = new URLSearchParams();
-      Object.keys(data).forEach(function(k){ body.append(k, data[k]); });
-      await fetch(WEBHOOK_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        body: body
-      });
-    } catch(e) {
-      // Silently continue even if webhook fails — don't block the user
-      console.log('Webhook error:', e);
-    }
-
-    // Build GHL calendar URL with pre-filled parameters so customer
-    // does not have to re-enter their details on the booking page
-    var calendarBase = 'https://api.goautomation.ai/widget/booking/ro3cWnFDnG9OPfn4cOd3';
-    var params = new URLSearchParams({
-      first_name:  data.first_name  || '',
-      last_name:   data.last_name   || '',
-      email:       data.email       || '',
-      phone:       data.phone       || '',
-      company:     data.company_name || '',
-    });
-
-    // Redirect to book.html passing parameters so the calendar iframe
-    // can load with pre-filled details
-    window.location.href = 'book.html?' + params.toString();
-  }
-  document.querySelectorAll('a[href^="#"]').forEach(function(a){
-    a.addEventListener('click',function(e){
-      var id=this.getAttribute('href').slice(1);if(!id)return;
-      var t=document.getElementById(id);if(!t)return;
-      e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-130,behavior:'smooth'});
-    });
-  });
-  var obs=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';}});
-  },{threshold:0.1});
-  document.querySelectorAll('.journey-card,.testi-card,.wa-feat,.hiw-step,.intg-pill,.profit-card,.cd-touchpoint').forEach(function(el){
-    el.style.opacity='0';el.style.transform='translateY(20px)';
-    el.style.transition='opacity 0.5s ease,transform 0.5s ease';
-    obs.observe(el);
-  });
-</script>
+<section class="paper" id="pricing"><div class="wrap two">
+<div><h2>You stay in control</h2>
+<p class="prose">Our AI doesn't give advice. It books appointments and hands over to a person when needed. Your firm approves the wording, conversations are logged, and we act as your data processor under a Data Processing Agreement.</p></div>
+<div><h2>Pricing</h2>
+<p class="prose">Tailored to your firm. After your demo you get a written quote, with any setup fee and the monthly fee shown separately.</p>
+<a class="btn" href="/book-a-demo/?from=pricing" data-track="pricing">Get a tailored quote</a></div>
+</div></section>
+</main>
+<section class="endcta" aria-label="Get in touch"><div class="wrap two">
+<div><h2>Let's talk about your firm</h2>
+<p class="prose">30 minutes with Annmarie: a live demo on your firm's numbers and an agreed next step.</p></div>
+<div class="endbtn"><a class="btn" href="/book-a-demo/?from=home" data-track="home">Book a personalised demo</a></div>
+</div></section><footer><div class="wrap">
+<div><b>Go Automation AI Ltd</b><br>Founded by a mortgage broker. Built by AI and software specialists.<br><br>Company No. 14400611<br>Registered office: Suite A4, Skylon Court, Coldnose Road, Rotherwas, Hereford, HR2 6JS<br>help@goautomation.ai</div>
+<div><b>Bespoke AI &amp; Automation</b><ul><li><a href="/bespoke-ai-automation/">For businesses outside financial services</a></li><li><a href="/bespoke-ai-automation/book-a-discovery-call/">Book a discovery call</a></li></ul><br><b>Financial Services</b><ul><li><a href="/business-whatsapp/">Business WhatsApp</a></li><li><a href="/missed-calls/">Missed calls</a></li><li><a href="/lead-follow-up/">New leads out of hours</a></li><li><a href="/remortgage-retention/">Remortgage retention</a></li><li><a href="/protection/">Protection</a></li><li><a href="/ifa-client-reviews/">IFA client reviews</a></li><li><a href="/database-reactivation/">Dormant database</a></li><li><a href="/crm-and-operations/">CRM &amp; operations</a></li><li><a href="/bespoke-software/">Bespoke software &amp; AI</a></li><li><a href="/broker-websites/">Websites, SEO &amp; GEO</a></li></ul></div>
+<div><b>Company</b><ul><li><a href="/about/">About Go Automation</a></li><li><a href="/book-a-demo/">Book a personalised demo</a></li><li><a href="/privacy-policy.html">Privacy Policy</a></li><li><a href="/data-processing-agreement.html">Data Processing Agreement</a></li><li><a href="/cookie-policy.html">Cookie Policy</a></li><li><a href="/subprocessors.html">Sub-processors</a></li><li><a href="/terms.html">Terms</a></li><li><a href="#" data-cookie-prefs>Cookie preferences</a></li></ul></div>
+</div></footer>
+<div id="consent" hidden role="dialog" aria-label="Cookie preferences"><b>Cookies</b><p style="margin:6px 0 0">We'd like to use analytics cookies to understand which pages help firms find what they need. They're only set if you accept.</p><div class="ctas"><button class="btn" data-consent="yes">Accept analytics</button><button class="btn ghost" data-consent="no">Reject</button></div></div>
+<script src="/assets/config.js"></script>
+<script src="/assets/site.js"></script>
 </body>
 </html>
