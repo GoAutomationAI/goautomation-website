@@ -244,15 +244,3 @@ if (rm) calc(rm, ['rm_clients','rm_now','rm_target','rm_value'], v => {
   window.addEventListener('resize', fitScenes);
   window.addEventListener('orientationchange', fitScenes);
 }
-
-/* phones: hide the offering switch row while scrolling down, show it again when scrolling up */
-{
-  const hdr = document.querySelector('header'); let last = window.scrollY;
-  if (hdr) window.addEventListener('scroll', () => {
-    const y = window.scrollY;
-    if (window.innerWidth > 600 || hdr.classList.contains('open')) { hdr.classList.remove('compact'); last = y; return; }
-    if (y > 160 && y > last + 4) hdr.classList.add('compact');
-    else if (y < last - 4 || y <= 160) hdr.classList.remove('compact');
-    last = y;
-  }, { passive: true });
-}
