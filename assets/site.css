@@ -410,3 +410,15 @@ header.open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg
 .founder + .paper{padding-top:0}
 .founder + .paper > .wrap{border-top:1px solid var(--line);padding-top:56px}
 @media(max-width:760px){.founder{padding-bottom:28px}.founder + .paper > .wrap{padding-top:32px}}
+
+.hm-stage.hm-mobile{overflow:hidden}.hm-stage.hm-mobile .hm-dial{display:none}
+
+.bx-stage.bx-mobile{overflow:hidden}
+.bx-stage.bx-mobile .bx-glow{display:none}
+.bx-stage.bx-mobile .bx-win{left:30px;top:150px;width:420px}
+.bx-stage.bx-mobile .bx-body{grid-template-columns:1fr}.bx-stage.bx-mobile .bx-side{display:none}
+.bx-stage.bx-mobile .bx-job{left:30px;top:24px;width:420px}
+.bx-stage.bx-mobile .bx-appr{left:206px;top:330px}
+.bx-stage.bx-mobile .bx-ref{left:30px;top:470px}
+.bx-stage.bx-mobile .bx-toast{left:160px;top:560px}
+.proof h2,.narrowcol > h2{margin:0 0 24px}

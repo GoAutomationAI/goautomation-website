@@ -206,6 +206,31 @@ if (rm) calc(rm, ['rm_clients','rm_now','rm_target','rm_value'], v => {
   function fitScenes(){
     scenes.forEach(([st, inn, W, H]) => document.querySelectorAll(st).forEach(stage => {
       const inner = stage.querySelector(inn); if (!inner) return;
+      const cards = inner.classList.contains('hm-inner') ? [...inner.querySelectorAll(':scope > .hm-card')] : [];
+      cards.forEach(c => { if (!c.dataset.pos) c.dataset.pos = c.getAttribute('style') || ''; });
+      const phone = inner.classList.contains('hm-inner') && window.innerWidth <= 600;
+      stage.classList.toggle('hm-mobile', phone);
+      if (phone) {
+        /* phones: crop to the phone mock-up at a readable size and bring the cards in over it */
+        const MOB = [[228, 92], [228, 92], [352, 552], [336, 150]];
+        cards.forEach((c, i) => { const p = MOB[i]; if (p) { c.style.left = p[0] + 'px'; c.style.top = p[1] + 'px'; } });
+        const s = stage.clientWidth / 380;
+        inner.style.left = '0'; inner.style.marginLeft = '0'; inner.style.transformOrigin = '0 0';
+        inner.style.transform = 'scale(' + s.toFixed(4) + ') translate(-220px,-40px)';
+        stage.style.height = Math.ceil(710 * s) + 'px';
+        return;
+      }
+      const bxPhone = inner.classList.contains('bx-inner') && window.innerWidth <= 600;
+      stage.classList.toggle('bx-mobile', bxPhone);
+      if (bxPhone) {
+        /* phones: narrower inbox, cards brought in over it, shown at a readable size */
+        const s = stage.clientWidth / 430;
+        inner.style.left = '0'; inner.style.marginLeft = '0'; inner.style.transformOrigin = '0 0';
+        inner.style.transform = 'scale(' + s.toFixed(4) + ') translate(-24px,-24px)';
+        stage.style.height = Math.ceil(640 * s) + 'px';
+        return;
+      }
+      cards.forEach(c => c.setAttribute('style', c.dataset.pos));
       if (window.innerWidth > 1099) { inner.style.cssText = ''; stage.style.height = ''; return; }
       const s = Math.min(0.8, stage.clientWidth / W);
       inner.style.left = Math.max(0, (stage.clientWidth - W * s) / 2) + 'px';
