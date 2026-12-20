@@ -212,7 +212,7 @@ if (rm) calc(rm, ['rm_clients','rm_now','rm_target','rm_value'], v => {
       stage.classList.toggle('hm-mobile', phone);
       if (phone) {
         /* phones: crop to the phone mock-up at a readable size and bring the cards in over it */
-        const MOB = [[228, 92], [228, 92], [352, 552], [336, 150]];
+        const MOB = [[228, 300], [228, 300], [352, 552], [336, 150]];
         cards.forEach((c, i) => { const p = MOB[i]; if (p) { c.style.left = p[0] + 'px'; c.style.top = p[1] + 'px'; } });
         const s = stage.clientWidth / 380;
         inner.style.left = '0'; inner.style.marginLeft = '0'; inner.style.transformOrigin = '0 0';
@@ -243,4 +243,16 @@ if (rm) calc(rm, ['rm_clients','rm_now','rm_target','rm_value'], v => {
   fitScenes();
   window.addEventListener('resize', fitScenes);
   window.addEventListener('orientationchange', fitScenes);
+}
+
+/* phones: hide the offering switch row while scrolling down, show it again when scrolling up */
+{
+  const hdr = document.querySelector('header'); let last = window.scrollY;
+  if (hdr) window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (window.innerWidth > 600 || hdr.classList.contains('open')) { hdr.classList.remove('compact'); last = y; return; }
+    if (y > 160 && y > last + 4) hdr.classList.add('compact');
+    else if (y < last - 4 || y <= 160) hdr.classList.remove('compact');
+    last = y;
+  }, { passive: true });
 }

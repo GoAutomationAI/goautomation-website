@@ -422,3 +422,15 @@ header.open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg
 .bx-stage.bx-mobile .bx-ref{left:30px;top:470px}
 .bx-stage.bx-mobile .bx-toast{left:160px;top:560px}
 .proof h2,.narrowcol > h2{margin:0 0 24px}
+/* mobile polish (20 Dec 2026) */
+@media(max-width:600px){
+ .proof .proof-main{font-size:20px;line-height:1.45;margin-bottom:28px}
+ .endcta .two{gap:20px}.endbtn{justify-self:start}
+ .faq details{padding:2px 0}.faq summary{padding:12px 0;min-height:44px;box-sizing:border-box}
+ footer li{margin:0}footer ul a{display:inline-block;padding:7px 0}
+ .crumb a{display:inline-block;padding:10px 0}
+ .src,.source,.stat cite,.stats cite{font-size:14px}
+ header{transition:transform .25s ease}
+ header.compact .switch{display:none}
+}
+@media(max-width:600px){.note{font-size:14px}}
