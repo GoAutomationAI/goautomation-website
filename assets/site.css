@@ -415,12 +415,12 @@ header.open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg
 
 .bx-stage.bx-mobile{overflow:hidden}
 .bx-stage.bx-mobile .bx-glow{display:none}
-.bx-stage.bx-mobile .bx-win{left:30px;top:150px;width:420px}
+.bx-stage.bx-mobile .bx-win{left:30px;top:172px;width:420px}
 .bx-stage.bx-mobile .bx-body{grid-template-columns:1fr}.bx-stage.bx-mobile .bx-side{display:none}
 .bx-stage.bx-mobile .bx-job{left:30px;top:24px;width:420px}
-.bx-stage.bx-mobile .bx-appr{left:206px;top:330px}
-.bx-stage.bx-mobile .bx-ref{left:30px;top:470px}
-.bx-stage.bx-mobile .bx-toast{left:160px;top:560px}
+.bx-stage.bx-mobile .bx-appr{left:30px;top:492px;width:206px}
+.bx-stage.bx-mobile .bx-ref{left:244px;top:492px;width:206px}
+.bx-stage.bx-mobile .bx-toast{left:30px;top:705px;width:420px}
 .proof h2,.narrowcol > h2{margin:0 0 24px}
 /* mobile polish (20 Dec 2026) */
 @media(max-width:600px){
@@ -434,3 +434,4 @@ header.open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg
 @media(max-width:600px){.note{font-size:14px}}
 @media(max-width:600px){header .wrap{min-height:0;padding-top:8px;padding-bottom:8px;row-gap:6px}.logo{font-size:22px}.menu-btn{width:40px;height:40px}.switch a{padding:6px 6px}}
 @media(max-width:900px){header{background:#F5F2ED;-webkit-backdrop-filter:none;backdrop-filter:none;transform:translateZ(0)}}
+.bx-stage.bx-mobile .bx-body{min-height:0}

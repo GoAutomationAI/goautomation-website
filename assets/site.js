@@ -227,7 +227,7 @@ if (rm) calc(rm, ['rm_clients','rm_now','rm_target','rm_value'], v => {
         const s = stage.clientWidth / 430;
         inner.style.left = '0'; inner.style.marginLeft = '0'; inner.style.transformOrigin = '0 0';
         inner.style.transform = 'scale(' + s.toFixed(4) + ') translate(-24px,-24px)';
-        stage.style.height = Math.ceil(640 * s) + 'px';
+        stage.style.height = Math.ceil(780 * s) + 'px';
         return;
       }
       cards.forEach(c => c.setAttribute('style', c.dataset.pos));
