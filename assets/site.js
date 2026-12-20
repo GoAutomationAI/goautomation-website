@@ -190,3 +190,12 @@ if (rm) calc(rm, ['rm_clients','rm_now','rm_target','rm_value'], v => {
   btn.addEventListener('click', play);
   if (!mq.matches) play(); else label.textContent = 'Replay';
 })();
+
+/* mobile menu */
+{
+  const hdr = document.querySelector('header'), btn = document.querySelector('.menu-btn');
+  if (hdr && btn) {
+    btn.addEventListener('click', () => { const o = hdr.classList.toggle('open'); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+    hdr.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { hdr.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }));
+  }
+}

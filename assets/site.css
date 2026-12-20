@@ -378,3 +378,23 @@ header .wrap{gap:22px;flex-wrap:nowrap}
 .proof-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);padding-top:28px}
 @media(max-width:820px){.proof-more{grid-template-columns:1fr}}
 .lp-hero .crumb,.lp-hero .crumb a{opacity:1;color:#5E564C}
+
+/* mobile fixes (20 Dec 2026): booking calendar higher, offering switch not clipped, mobile menu */
+.book .wrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:"intro cal" "more cal";row-gap:0}
+.book .book-intro{grid-area:intro}.book .book-more{grid-area:more}.book .cal{grid-area:cal}
+@media(max-width:820px){.book{padding:28px 0 48px}.book .wrap{grid-template-columns:1fr;grid-template-areas:"intro" "cal" "more";row-gap:20px}.book h1{font-size:clamp(28px,8vw,38px);margin-bottom:8px}}
+.menu-btn{display:none;margin-left:auto;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:0}
+.menu-btn span{display:block;width:18px;height:2px;background:var(--head);border-radius:2px;transition:transform .2s,opacity .2s}
+header.open .menu-btn span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+header.open .menu-btn span:nth-child(2){opacity:0}
+header.open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:900px){
+ header nav{order:1;margin-left:auto}
+ .menu-btn{display:inline-flex;order:2;margin-left:0}
+ header.open nav{display:flex;order:4;margin-left:0;width:100%;flex-direction:column;align-items:stretch;gap:0;padding:4px 0 8px}
+ header.open nav a:not(.btn){display:block;padding:12px 4px;border-top:1px solid var(--line)}
+ header.open nav a.btn{margin-top:10px;justify-content:center;text-align:center}
+}
+@media(max-width:600px){.menu-btn{margin-left:auto}}
+@media(max-width:480px){.switch{font-size:12.5px}.switch a{padding:7px 6px;min-width:0}}
+@media(max-width:360px){.switch a{white-space:normal;line-height:1.25;display:flex;align-items:center;justify-content:center}}
